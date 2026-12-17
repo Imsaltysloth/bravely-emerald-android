@@ -42,3 +42,12 @@ holds source.
 - No touch controls. The Odin 3's built-in gamepad works through SDL's game controller API.
 - Only arm64-v8a.
 - The 1000 or so pointer-to-integer casts in the game code have not been audited; testing relies on the low-4 GB layout.
+
+## Performance and power options
+
+The game simulates at a fixed 60 Hz, and its render modes are 30 or 60 fps (Options, World tab, "Target framerate"). There is no 120 fps mode.
+Optional file `Android/data/org.bravely.emerald/files/performance.txt` (read at start-up):
+
+    refresh=60     panel refresh rate while playing (default 60; 0 leaves the panel alone)
+    scale=1.0      render size as a fraction of the screen, 0.5 to 1.0 (0.667 = 720p on a 1080p panel)
+    sustained=1    Android sustained-performance mode (default on)
