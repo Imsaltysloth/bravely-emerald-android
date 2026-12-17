@@ -5,8 +5,9 @@
 script="$(readlink -f "$1")"; secs="$2"; out="$(readlink -f "$3")"; shift 3
 root="$(cd "$(dirname "$0")/../.." && pwd)"; dist="$root/build64/dist"; test="$root/build64/dist-test"
 [ -f "$script" ] && [ -n "$secs" ] && [ -n "$out" ] || { echo "usage: $0 <script> <seconds> <outdir> [VAR=value ...]"; exit 1; }
-rm -rf "$test"; cp -a "$dist" "$test"; mkdir -p "$out"
+[ -n "$KEEP_TEST" ] || { rm -rf "$test"; cp -a "$dist" "$test"; }; mkdir -p "$out"
 shots="$(( (secs / 3) * 1000 )):$out/shot_mid.png,$(( (secs - 6) * 1000 )):$out/shot_end.png"
+[ -n "$SHOTS" ] && shots="$(echo "$SHOTS" | sed "s#@#$out/#g")"
 cd "$test" || exit 1
 env SDL_AUDIODRIVER=dummy DECK_AUTOPLAY="$script" DECK_GL_DEBUG=1 DECK_SHOT="$shots" "$@" \
   timeout "$((secs + 20))" xvfb-run -a -s "-screen 0 1280x720x24" \

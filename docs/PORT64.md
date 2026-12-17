@@ -24,3 +24,19 @@ Needs `libsdl2-dev libsdl2-image-dev libgl-dev`. Non-PIE link, so code and data 
    forced below 4 GB, so these need an indirection (index or table) instead.
 3. Save format: structs holding pointers change size.
 4. Graphics: fixed-function OpenGL must go through gl4es (or equivalent) on Android's OpenGL ES.
+
+## Validation status (Linux x86-64, headless under Xvfb + llvmpipe)
+
+Verified, no crashes:
+- Full intro, title screen, new game into Littleroot (HD-2D render correct)
+- Forced wild battle (Poochyena) renders correctly
+- Start hub, trainer card, SAVE (writes a 128 KB pokeemerald.sav), relaunch + Continue (state restored)
+
+Not yet verified: party/summary, bag, PC, Pokedex, indoor warps, trainer battles, contests, music beyond the title.
+
+Known limits of this build, relevant to Android:
+- Linux build is non-PIE and relies on static data living in the low 4 GB, so the 4-byte
+  pointers inside script bytecode still work. Android .so files load anywhere, so this
+  needs a real fix (fixed low-address blob or an ID/offset table).
+- About 1000 pointer-to-int cast warnings remain unaudited; many are hidden by the low-4GB trick.
+- No 32-bit baseline exists for differential comparison.

@@ -1,0 +1,12 @@
+# continue the saved game, open the trainer card (2x R)
+15000 A 200
+17000 A 200
+19000 A 200
+21000 A 200
+23000 A 200
+25000 A 200
+27000 A 200
+29000 A 200
+44000 START 200
+47000 R 200
+52000 R 200
