@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef PORTABLE
+#include "platform/autosave.h"
+#endif
 #include "crt0.h"
 #include "malloc.h"
 #include "link.h"
@@ -139,6 +142,9 @@ void AgbMain(void)
     for (;;)
     {
         ReadKeys();
+#ifdef PORTABLE
+        Autosave_Frame();
+#endif
 
         if (gSoftResetDisabled == FALSE
          && JOY_HELD_RAW(A_BUTTON)

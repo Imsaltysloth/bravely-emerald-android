@@ -1107,6 +1107,30 @@ static void StoreSaveFile()
     }
 }
 
+// Copies the current save file to "<save>.bak" so an autosave can never destroy the only good copy.
+void Platform_BackupSaveFile(void)
+{
+    char bakPath[1100];
+    FILE *src, *dst;
+    char buf[4096];
+    size_t n;
+
+    if (sSaveFile != NULL)
+        fflush(sSaveFile);
+    snprintf(bakPath, sizeof(bakPath), "%s.bak", sSavePath);
+    src = fopen(sSavePath, "rb");
+    if (src == NULL)
+        return;
+    dst = fopen(bakPath, "wb");
+    if (dst != NULL)
+    {
+        while ((n = fread(buf, 1, sizeof(buf), src)) > 0)
+            fwrite(buf, 1, n, dst);
+        fclose(dst);
+    }
+    fclose(src);
+}
+
 void Platform_StoreSaveFile(void)
 {
     StoreSaveFile();

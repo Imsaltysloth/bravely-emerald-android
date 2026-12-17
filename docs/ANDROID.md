@@ -51,3 +51,11 @@ Optional file `Android/data/org.bravely.emerald/files/performance.txt` (read at 
     refresh=60     panel refresh rate while playing (default 60; 0 leaves the panel alone)
     scale=1.0      render size as a fraction of the screen, 0.5 to 1.0 (0.667 = 720p on a 1080p panel)
     sustained=1    Android sustained-performance mode (default on)
+
+## Autosave (Android)
+
+The game saves by itself while you are idle in the overworld, and when the app is sent to the background.
+Setting in `performance.txt`: `autosave=3` (minutes between saves; `autosave=0` turns the timed save off).
+It saves only when it is safe: not in a battle, menu, text box or script, not mid-step, not in the Battle Pyramid,
+Battle Pike, Trainer Hill or a link room. It never replaces a different existing save (only a manual save can),
+and it keeps the previous file as `pokeemerald.sav.bak` next to the save.

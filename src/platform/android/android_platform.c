@@ -13,6 +13,7 @@
 #include <signal.h>
 #include <dlfcn.h>
 #include <unwind.h>
+#include "platform/autosave.h"
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -223,9 +224,26 @@ static int CopyAsset(const char *rel, const char *base, int force)
 // SDL's AAudio driver (the default on Android) writes with a 1 ms timeout and returns at once, so its audio
 // thread spins at 100% of a core. The OpenSL ES driver waits for the device. performance.txt can override it:
 // "audio=aaudio" or "audio=android" (or "audio=openslES", the default).
+// When Android is about to background the app, ask the game thread for a save and give it a moment.
+static int BackgroundWatch(void *userdata, SDL_Event *e)
+{
+    (void)userdata;
+    if (e->type == SDL_APP_WILLENTERBACKGROUND || e->type == SDL_APP_TERMINATING)
+    {
+        const unsigned int before = Autosave_DoneCount();
+        int waited;
+
+        Autosave_Request();
+        for (waited = 0; waited < 40 && Autosave_DoneCount() == before; waited++)
+            SDL_Delay(10);
+    }
+    return 1;
+}
+
 static void ChooseAudioDriver(const char *base)
 {
     char path[1100], line[128], driver[32] = "openslES";
+    int autosaveMinutes = 3; // default: every 3 minutes of idle overworld play, plus when the app is backgrounded
     FILE *f;
 
     snprintf(path, sizeof(path), "%s/performance.txt", base);
@@ -235,7 +253,10 @@ static void ChooseAudioDriver(const char *base)
         while (fgets(line, sizeof(line), f) != NULL)
         {
             char val[32];
+            int minutes;
 
+            if (sscanf(line, "autosave=%d", &minutes) == 1)
+                autosaveMinutes = minutes;
             if (sscanf(line, "audio=%31s", val) == 1)
             {
                 if (strcmp(val, "aaudio") == 0) snprintf(driver, sizeof(driver), "AAudio");
@@ -245,6 +266,8 @@ static void ChooseAudioDriver(const char *base)
         }
         fclose(f);
     }
+    Autosave_SetIntervalMinutes(autosaveMinutes);
+    SDL_AddEventWatch(BackgroundWatch, NULL);
     SDL_SetHint(SDL_HINT_AUDIODRIVER, driver);
     fprintf(stderr, "android: audio driver %s\n", driver);
 }
