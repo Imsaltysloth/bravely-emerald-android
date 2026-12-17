@@ -41,6 +41,82 @@ extern int32_t _newlib_heap_size_user;
 #define PERF_WINDOW_FRAME_CAP 1024
 
 // Double-buffered static file streams to eliminate disk contention
+#if defined(PLATFORM_DECK) && (defined(__linux__) || defined(__ANDROID__))
+#include <dirent.h>
+#include <unistd.h>
+// Per-thread CPU use since the previous call (Linux/Android: /proc/self/task/<tid>/stat), busiest first.
+// Tells which thread burns the CPU; the process total alone cannot.
+#define PERF_MAX_THREADS 128
+static struct { int tid; unsigned long ticks; } sThreadPrev[PERF_MAX_THREADS];
+static int sThreadPrevCount;
+static void PerfWriteThreadCpu(FILE *out, double wallMs, double prevWallMs)
+{
+    struct { int tid; char name[20]; double pct; } cur[PERF_MAX_THREADS];
+    unsigned long curTicks[PERF_MAX_THREADS];
+    int n = 0, i, j;
+    DIR *d = opendir("/proc/self/task");
+    struct dirent *e;
+    const double hz = (double)sysconf(_SC_CLK_TCK);
+
+    if (d == NULL)
+        return;
+    while ((e = readdir(d)) != NULL && n < PERF_MAX_THREADS)
+    {
+        char path[64], buf[512], *rp;
+        unsigned long ut, st;
+        int tid = atoi(e->d_name);
+        FILE *f;
+
+        if (tid <= 0)
+            continue;
+        snprintf(path, sizeof(path), "/proc/self/task/%d/stat", tid);
+        f = fopen(path, "r");
+        if (f == NULL)
+            continue;
+        if (fgets(buf, sizeof(buf), f) == NULL) { fclose(f); continue; }
+        fclose(f);
+        rp = strrchr(buf, ')');
+        if (rp == NULL || sscanf(rp + 2, "%*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %lu %lu", &ut, &st) != 2)
+            continue;
+        {
+            char *lp = strchr(buf, '(');
+            size_t len = (lp != NULL) ? (size_t)(rp - lp - 1) : 0;
+            if (len >= sizeof(cur[n].name)) len = sizeof(cur[n].name) - 1;
+            memcpy(cur[n].name, lp ? lp + 1 : "?", len);
+            cur[n].name[len] = 0;
+        }
+        cur[n].tid = tid;
+        curTicks[n] = ut + st;
+        cur[n].pct = -1.0;
+        for (j = 0; j < sThreadPrevCount; j++)
+            if (sThreadPrev[j].tid == tid)
+            {
+                cur[n].pct = (prevWallMs > 0.0 && wallMs > prevWallMs)
+                    ? 100.0 * ((double)(curTicks[n] - sThreadPrev[j].ticks) / hz * 1000.0) / (wallMs - prevWallMs) : -1.0;
+                break;
+            }
+        n++;
+    }
+    closedir(d);
+    for (i = 0; i < n; i++)
+    {
+        sThreadPrev[i].tid = cur[i].tid;
+        sThreadPrev[i].ticks = curTicks[i];
+    }
+    sThreadPrevCount = n;
+    for (i = 0; i < n; i++) // selection sort: busiest first (n is small)
+        for (j = i + 1; j < n; j++)
+            if (cur[j].pct > cur[i].pct)
+            {
+                typeof(cur[0]) t = cur[i]; cur[i] = cur[j]; cur[j] = t;
+            }
+    fprintf(out, "  THREADS (CPU %% of one core, busiest first):");
+    for (i = 0; i < n && i < 8 && cur[i].pct >= 1.0; i++)
+        fprintf(out, " %s[%d]=%.0f%%", cur[i].name, cur[i].tid, cur[i].pct);
+    fprintf(out, " | %d threads\n", n);
+}
+#endif
+
 static FILE *sSummaryFile = NULL;
 static FILE *sCsvFile = NULL;
 static char sSummaryBuf[32768];
@@ -656,6 +732,9 @@ static void WriteSummaryBlock(void)
         if (rss > sMaxRss)
             sMaxRss = rss;
         const double cpuPct = (sPrevCpuMs >= 0.0 && wallMs > sPrevWallMs) ? 100.0 * (cpuMs - sPrevCpuMs) / (wallMs - sPrevWallMs) : -1.0;
+#if defined(__linux__) || defined(__ANDROID__)
+        PerfWriteThreadCpu(sSummaryFile, wallMs, sPrevWallMs);
+#endif
         sPrevCpuMs = cpuMs;
         sPrevWallMs = wallMs;
         const int gpu = DeckGpuBusyPercent();
