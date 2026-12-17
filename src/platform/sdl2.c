@@ -600,6 +600,11 @@ extern int Port64_PatchScriptWords(void);
 extern int AndroidPlatform_Init(void);
 #endif
 
+#ifdef PLATFORM_ANDROID
+// SDL_main (android_platform.c) runs this on a thread with a big stack
+#undef main
+#define main GameMain
+#endif
 int main(int argc, char **argv)
 {
 #ifdef PLATFORM_ANDROID

@@ -205,3 +205,39 @@ int AndroidPlatform_Init(void)
     return 1;
 }
 #endif
+
+#ifdef PLATFORM_ANDROID
+// SDL's own "main" thread has the default 1 MB stack. The game was written for a desktop main thread
+// (8 MB), so SDL_main runs the real main (GameMain in sdl2.c) on a thread with a 64 MB stack.
+extern int GameMain(int argc, char **argv);
+
+struct GameMainArgs
+{
+    int argc;
+    char **argv;
+    int result;
+};
+
+static void *GameMainThread(void *p)
+{
+    struct GameMainArgs *a = p;
+
+    a->result = GameMain(a->argc, a->argv);
+    return NULL;
+}
+
+int SDL_main(int argc, char **argv)
+{
+    struct GameMainArgs args = { argc, argv, 1 };
+    pthread_attr_t attr;
+    pthread_t thread;
+
+    pthread_attr_init(&attr);
+    pthread_attr_setstacksize(&attr, 64u << 20);
+    SDL_SetHint(SDL_HINT_THREAD_STACK_SIZE, "8388608"); // the game's own worker threads
+    if (pthread_create(&thread, &attr, GameMainThread, &args) != 0)
+        return GameMain(argc, argv);
+    pthread_join(thread, NULL);
+    return args.result;
+}
+#endif
