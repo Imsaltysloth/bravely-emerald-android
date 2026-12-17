@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include "vita_perf.h"
+#include "../deck/deck_gpu_timer.h"
 #include "vita_platform.h"
 #include "../deck/deck_buildinfo.h"
 #include <stdio.h>
@@ -738,6 +739,12 @@ static void WriteSummaryBlock(void)
         sPrevCpuMs = cpuMs;
         sPrevWallMs = wallMs;
         const int gpu = DeckGpuBusyPercent();
+        {
+            double gAvg = 0.0, gMax = 0.0;
+            const int gN = DeckGpuTimer_Take(&gAvg, &gMax);
+            if (gN >= 0)
+                fprintf(sSummaryFile, "  GPU TIME per frame (timer query, %d frames): avg %.2f ms | max %.2f ms | 16.67 ms = 100%% at 60 fps\n", gN, gAvg, gMax);
+        }
         fprintf(sSummaryFile, "  PROCESS: RSS %ld KB (session max %ld KB) | process CPU %.0f%% of one core (window) | GPU busy ",
                 rss, sMaxRss, cpuPct);
         if (gpu >= 0)

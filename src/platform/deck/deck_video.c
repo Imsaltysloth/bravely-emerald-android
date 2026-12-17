@@ -1,3 +1,4 @@
+#include "deck_gpu_timer.h"
 #include "deck_video.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -480,7 +481,9 @@ void DeckVideo_Swap(void)
         SDL_GL_GetDrawableSize(sWindow, &shotW, &shotH);
         DeckShot_Frame(shotW, shotH);
     }
+    DeckGpuTimer_FrameEnd();
     SDL_GL_SwapWindow(sWindow);
+    DeckGpuTimer_FrameBegin();
     // Black letterbox bars: the game clears with its own colour, but only inside the scissor
     // rect set by DeckGlViewport, so the bars keep what is cleared here.
     int winW, winH;
