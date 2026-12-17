@@ -1,0 +1,4 @@
+voxel_3d=1
+voxel_battle=1
+voxel_fps=1
+voxel_quality=0

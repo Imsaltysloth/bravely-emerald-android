@@ -29,7 +29,7 @@ done
 for d in voxel ui ui2 followers; do
     [ -d "$ROOT/assets/$d" ] && { mkdir -p "$A/stage/assets/app0"; cp -r "$ROOT/assets/$d" "$A/stage/assets/app0/$d"; }
 done
-cp "$ROOT/tools/deck/settings.txt" "$A/stage/assets/settings_seed.txt"
+cp "$ROOT/android/settings_seed.txt" "$A/stage/assets/settings_seed.txt"
 ( cd "$A/stage/assets" && { echo settings_seed.txt; find app0 -type f | sort; } > assets_index.txt )
 # icon
 python3 "$ROOT/android/make_icon.py" "$A/res"
