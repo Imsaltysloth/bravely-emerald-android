@@ -1,0 +1,44 @@
+# Android port (arm64) - status and design
+
+Target: AYN Odin 3 (Snapdragon 8 Elite, Android 15). The Snapdragon 8 Gen 3 / 8 Elite generation has no
+32-bit support, so the game is a real 64-bit port (docs/PORT64.md), not the 32-bit Deck build.
+
+**Status: builds and packages, NOT yet run on a device.** Everything below was built and checked on a
+Linux workstation; nothing has been executed on Android hardware yet. Expect to debug the first launch.
+
+## What was built
+
+| Piece | Where | Notes |
+|---|---|---|
+| Game library `libmain.so` | `CMakeLists.txt` (`-DANDROID_PORT=ON`) | NDK clang, arm64, `-fPIC`. Game data (ROM-derived) is compiled into it, as in the Deck build. |
+| Low-address loader | `android/launcher/launcher.c`, `android/java/.../MainActivity.java` | Loads `libmain.so` into a reserved range below 4 GB with `android_dlopen_ext(ANDROID_DLEXT_RESERVED_ADDRESS)`. |
+| Script address patching | `asm/macros/ptr.inc` (`ptr32`), `src/platform/port64_patch.c` | Script bytecode holds 4-byte addresses. A 64-bit shared library cannot link those, so each is written at startup from a table (about 27k entries). Needs the library to be below 4 GB, hence the loader. |
+| OpenGL | gl4es (`android/setup_deps.sh`, patch `android/gl4es-es3-core.patch`) | The renderer uses fixed-function desktop GL 2.1 plus GLSL 1.20 shaders. gl4es translates them to OpenGL ES 2.0 on a context created by SDL. `deck_video.c` starts it. |
+| Activity / SDL | SDL 2.30.8 Java classes + `MainActivity` | Landscape, fullscreen. |
+| Files | `src/platform/android/android_platform.c` | First start copies `assets/app0/*` from the APK to the app's external files folder, `chdir`s there, redirects stderr to logcat. Saves live in `userdata/` there. |
+| APK | `android/build.sh` | aapt2 + javac + R8 + apksigner (no Gradle). Signed with a throwaway debug key. |
+
+## Build
+
+    NDK=/opt/android/ndk/26.3.11579264 ANDROID_EXT=$HOME/ext android/setup_deps.sh   # once: SDL2, gl4es, R8
+    # host tools and ROM-derived assets first (docs/BUILD.md, tools/fetch_assets.sh)
+    ANDROID_EXT=$HOME/ext android/build.sh        # -> build-android/BravelyEmerald-arm64.apk
+
+## Legal note
+
+`libmain.so` contains graphics, audio and data converted from your own Pokemon Emerald ROM. The APK is
+therefore for your own device only. Do not share or publish it, and never commit it. The repository only
+holds source.
+
+## What was tested (on Linux x86-64, not Android)
+
+- The same 64-bit game code, with the new script patching, plays: intro, Littleroot, battle, save, load.
+- Every malloc forced to a high address (`MALLOC_MMAP_THRESHOLD_=0`): no crash, so 32-bit truncation of heap pointers is not hit in those paths.
+- `-DLINUX64=ON -DGL4ES_TEST=ON`: runs through gl4es instead of the system OpenGL. All shaders link and the battle and overworld scenes render. The Linux test cannot get a real OpenGL ES context (SDL gives desktop GL there), so GLES-only behaviour is unverified. Known issue found with it: gl4es did not detect depth textures on a context without `GL_OES_depth_texture` in its list, which turns the depth-based effects (tilt-shift, ambient occlusion) off or wrong. `gl4es-es3-core.patch` makes it accept depth textures on ES 3.x contexts, which is what Adreno returns.
+
+## Not done / known risks
+
+- No on-device run. Likely first problems: the low-address reservation (`launcher.c` logs the reason to logcat, tag `BravelyEmerald`), gl4es on the Adreno driver, performance (software-translated fixed-function GL; the 3D voxel mode is heavy).
+- No touch controls. The Odin 3's built-in gamepad works through SDL's game controller API.
+- Only arm64-v8a.
+- The 1000 or so pointer-to-integer casts in the game code have not been audited; testing relies on the low-4 GB layout.

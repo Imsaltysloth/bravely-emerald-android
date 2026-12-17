@@ -364,7 +364,7 @@ void DeckVideo_ToggleFullscreen(void)
     DeckVideo_RequestApply();
 }
 
-#ifdef PLATFORM_ANDROID
+#ifdef USE_GL4ES
 #include "gl4esinit.h"
 static void Android_GetMainFbSize(int *w, int *h)
 {
@@ -374,7 +374,7 @@ static void Android_GetMainFbSize(int *w, int *h)
 
 bool DeckVideo_Init(SDL_Window **outWindow)
 {
-#ifdef PLATFORM_ANDROID
+#ifdef USE_GL4ES
     // gl4es turns the game's desktop OpenGL 2.1 calls into OpenGL ES 2.0 calls on this context
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 2);
@@ -427,7 +427,7 @@ bool DeckVideo_Init(SDL_Window **outWindow)
         fprintf(stderr, "SDL_GL_CreateContext: %s\n", SDL_GetError());
         return false;
     }
-#ifdef PLATFORM_ANDROID
+#ifdef USE_GL4ES
     set_getprocaddress(SDL_GL_GetProcAddress);
     set_getmainfbsize(Android_GetMainFbSize);
     initialize_gl4es();

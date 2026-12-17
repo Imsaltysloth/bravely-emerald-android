@@ -5,6 +5,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include "vita_platform.h"
+#ifdef USE_GL4ES
+// gl4es must see every GL call: its own entry points, not the driver's (which SDL would return)
+#include "gl4esinit.h"
+#define DECK_GL_PROC(name) gl4es_GetProcAddress(name)
+#else
+#define DECK_GL_PROC(name) SDL_GL_GetProcAddress(name)
+#endif
 
 #define DECK_GL_LOG_PATH VITA_DATA_DIR "gl_errors.log"
 #define DECK_GL_LOG_MAX 1000
@@ -75,7 +82,7 @@ void DeckGl_Log(const char *fmt, ...)
 #define DECK_GL_LOAD(field, name)                                              \
     do                                                                         \
     {                                                                          \
-        sGl.field = (__typeof__(sGl.field))SDL_GL_GetProcAddress(name);        \
+        sGl.field = (__typeof__(sGl.field))DECK_GL_PROC(name);        \
         if (sGl.field == NULL)                                                 \
         {                                                                      \
             DeckGl_Log("[SHADER] missing entry point %s\n", name);             \
@@ -303,7 +310,12 @@ bool DeckGl_CreateTarget(DeckGlTarget *t, int w, int h, DeckGlDepth depth, GLint
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+#ifdef USE_GL4ES
+        // gl4es does not know the sized GL_DEPTH_COMPONENT24 for textures and would make a colour texture
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT, w, h, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, NULL);
+#else
         glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, w, h, 0, GL_DEPTH_COMPONENT, GL_UNSIGNED_INT, NULL);
+#endif
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, t->depthTex, 0);
     }
     else if (depth == DECK_GL_DEPTH_RENDERBUFFER24)

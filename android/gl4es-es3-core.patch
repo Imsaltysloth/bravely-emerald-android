@@ -1,0 +1,24 @@
+diff --git a/src/glx/hardext.c b/src/glx/hardext.c
+index 702e308..c7c896b 100644
+--- a/src/glx/hardext.c
++++ b/src/glx/hardext.c
+@@ -406,6 +406,19 @@ void GetHardwareExtensions(int notest)
+         S("GL_OES_depth_texture ", depthtex, 1);
+         S("GL_OES_texture_stencil8 ", stenciltex, 1);
+     }
++    {
++        // Most drivers answer an OpenGL ES 2.0 request with an ES 3.x context. There depth textures,
++        // 24-bit depth, 32-bit indices and RGBA8 are core features and the OES extensions are not listed.
++        const char *esver = (const char *) gles_glGetString(GL_VERSION);
++        if(esver && strstr(esver, "OpenGL ES 3") && !globals4es.nodepthtex) {
++            hardext.depthtex = 1;
++            hardext.depth24 = 1;
++            hardext.depthstencil = 1;
++            hardext.elementuint = 1;
++            hardext.rgba8 = 1;
++            SHUT_LOGD("OpenGL ES 3.x context: depth texture, depth24, packed depth/stencil, uint indices, rgba8 are in core, and so used\n");
++        }
++    }
+     S("GL_OES_draw_texture ", drawtex, 1);
+     S("GL_EXT_texture_rg ", rgtex, 1);
+     if(globals4es.floattex) {

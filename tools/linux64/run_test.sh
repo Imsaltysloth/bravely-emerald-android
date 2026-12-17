@@ -3,7 +3,7 @@
 # Runs build64/dist/pokeemerald under Xvfb (software GL, dummy audio) with the autoplay script, takes in-engine
 # screenshots (shot_*.png), and prints a gdb backtrace if the game crashes. Needs xvfb, gdb, mesa.
 script="$(readlink -f "$1")"; secs="$2"; out="$(readlink -f "$3")"; shift 3
-root="$(cd "$(dirname "$0")/../.." && pwd)"; dist="$root/build64/dist"; test="$root/build64/dist-test"
+root="$(cd "$(dirname "$0")/../.." && pwd)"; B="${BUILD_DIR:-build64}"; dist="$root/$B/dist"; test="$root/$B/dist-test"
 [ -f "$script" ] && [ -n "$secs" ] && [ -n "$out" ] || { echo "usage: $0 <script> <seconds> <outdir> [VAR=value ...]"; exit 1; }
 [ -n "$KEEP_TEST" ] || { rm -rf "$test"; cp -a "$dist" "$test"; }; mkdir -p "$out"
 shots="$(( (secs / 3) * 1000 )):$out/shot_mid.png,$(( (secs - 6) * 1000 )):$out/shot_end.png"

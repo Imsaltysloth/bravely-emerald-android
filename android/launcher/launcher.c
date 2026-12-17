@@ -64,7 +64,7 @@ JNIEXPORT jstring JNICALL Java_org_bravely_emerald_MainActivity_nativeLoadGame(J
     info.flags = ANDROID_DLEXT_RESERVED_ADDRESS;
     info.reserved_addr = region;
     info.reserved_size = size;
-    sHandle = android_dlopen_ext(path, RTLD_NOW | RTLD_GLOBAL, &info);
+    sHandle = android_dlopen_ext(path, RTLD_NOW | RTLD_LOCAL, &info);
     if (sHandle == NULL)
     {
         snprintf(msg, sizeof(msg), "android_dlopen_ext(%s): %s", path, dlerror());
