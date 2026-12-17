@@ -108,7 +108,7 @@ se_m_hydro_pump_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_hydro_pump:
 	.byte	2	/* NumTrks*/
@@ -116,9 +116,9 @@ se_m_hydro_pump:
 	.byte	se_m_hydro_pump_pri	/* Priority*/
 	.byte	se_m_hydro_pump_rev	/* Reverb.*/
 
-	.int	se_m_hydro_pump_grp
+	ptr_word	se_m_hydro_pump_grp
 
-	.int	se_m_hydro_pump_1
-	.int	se_m_hydro_pump_2
+	ptr_word	se_m_hydro_pump_1
+	ptr_word	se_m_hydro_pump_2
 
 	.end

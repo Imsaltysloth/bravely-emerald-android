@@ -54,7 +54,7 @@ se_m_lock_on_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_lock_on:
 	.byte	1	/* NumTrks*/
@@ -62,8 +62,8 @@ se_m_lock_on:
 	.byte	se_m_lock_on_pri	/* Priority*/
 	.byte	se_m_lock_on_rev	/* Reverb.*/
 
-	.int	se_m_lock_on_grp
+	ptr_word	se_m_lock_on_grp
 
-	.int	se_m_lock_on_1
+	ptr_word	se_m_lock_on_1
 
 	.end

@@ -234,7 +234,7 @@ se_m_haze_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_haze:
 	.byte	2	/* NumTrks*/
@@ -242,9 +242,9 @@ se_m_haze:
 	.byte	se_m_haze_pri	/* Priority*/
 	.byte	se_m_haze_rev	/* Reverb.*/
 
-	.int	se_m_haze_grp
+	ptr_word	se_m_haze_grp
 
-	.int	se_m_haze_1
-	.int	se_m_haze_2
+	ptr_word	se_m_haze_1
+	ptr_word	se_m_haze_2
 
 	.end

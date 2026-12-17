@@ -56,7 +56,13 @@ extern unsigned char PLTT[PLTT_SIZE] __attribute__ ((aligned (4)));
 #define VRAM      0x6000000
 #else
 extern unsigned char VRAM_[VRAM_SIZE] __attribute__ ((aligned (4)));
+#ifdef PORT64
+// 64-bit: keep it an address constant (usable in static initialisers). The value is only ever
+// stored in 32-bit fields while the program lives in the low 4 GB (see docs/PORT64.md).
+#define VRAM ((__UINTPTR_TYPE__)VRAM_)
+#else
 #define VRAM (u32)VRAM_
+#endif
 #endif
 
 #define BG_VRAM           VRAM

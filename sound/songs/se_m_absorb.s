@@ -58,7 +58,7 @@ se_m_absorb_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_absorb:
 	.byte	1	/* NumTrks*/
@@ -66,8 +66,8 @@ se_m_absorb:
 	.byte	se_m_absorb_pri	/* Priority*/
 	.byte	se_m_absorb_rev	/* Reverb.*/
 
-	.int	se_m_absorb_grp
+	ptr_word	se_m_absorb_grp
 
-	.int	se_m_absorb_1
+	ptr_word	se_m_absorb_1
 
 	.end

@@ -68,9 +68,9 @@ se_m_sing_1_001:
 	.byte	W06
 	.byte	W06
 	.byte	PATT
-	 .int	se_m_sing_1_000
+	ptr_raw	se_m_sing_1_000
 	.byte	PATT
-	 .int	se_m_sing_1_001
+	ptr_raw	se_m_sing_1_001
 	.byte		VOL   , 95*se_m_sing_mvl/mxv
 	.byte		N66   , Gn4 , v112
 	.byte	W06
@@ -151,9 +151,9 @@ se_m_sing_2_001:
 	.byte	W06
 	.byte	W06
 	.byte	PATT
-	 .int	se_m_sing_2_000
+	ptr_raw	se_m_sing_2_000
 	.byte	PATT
-	 .int	se_m_sing_2_001
+	ptr_raw	se_m_sing_2_001
 	.byte		VOL   , 95*se_m_sing_mvl/mxv
 	.byte		PAN   , c_v-12
 	.byte		N66   , Gn4 , v060
@@ -182,7 +182,7 @@ se_m_sing_2_001:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_sing:
 	.byte	2	/* NumTrks*/
@@ -190,9 +190,9 @@ se_m_sing:
 	.byte	se_m_sing_pri	/* Priority*/
 	.byte	se_m_sing_rev	/* Reverb.*/
 
-	.int	se_m_sing_grp
+	ptr_word	se_m_sing_grp
 
-	.int	se_m_sing_1
-	.int	se_m_sing_2
+	ptr_word	se_m_sing_1
+	ptr_word	se_m_sing_2
 
 	.end

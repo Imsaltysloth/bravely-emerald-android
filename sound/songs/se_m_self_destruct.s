@@ -59,7 +59,7 @@ se_m_self_destruct_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_self_destruct:
 	.byte	1	/* NumTrks*/
@@ -67,8 +67,8 @@ se_m_self_destruct:
 	.byte	se_m_self_destruct_pri	/* Priority*/
 	.byte	se_m_self_destruct_rev	/* Reverb.*/
 
-	.int	se_m_self_destruct_grp
+	ptr_word	se_m_self_destruct_grp
 
-	.int	se_m_self_destruct_1
+	ptr_word	se_m_self_destruct_1
 
 	.end

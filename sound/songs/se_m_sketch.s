@@ -53,7 +53,7 @@ se_m_sketch_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_sketch:
 	.byte	1	/* NumTrks*/
@@ -61,8 +61,8 @@ se_m_sketch:
 	.byte	se_m_sketch_pri	/* Priority*/
 	.byte	se_m_sketch_rev	/* Reverb.*/
 
-	.int	se_m_sketch_grp
+	ptr_word	se_m_sketch_grp
 
-	.int	se_m_sketch_1
+	ptr_word	se_m_sketch_1
 
 	.end

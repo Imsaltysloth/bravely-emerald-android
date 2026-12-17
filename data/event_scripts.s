@@ -63,44 +63,46 @@
 	.set ALLOCATE_SCRIPT_CMD_TABLE, 1
 	.include "data/script_cmd_table.inc"
 
+	ptr_align
 gSpecialVars::
-	.int gSpecialVar_0x8000
-	.int gSpecialVar_0x8001
-	.int gSpecialVar_0x8002
-	.int gSpecialVar_0x8003
-	.int gSpecialVar_0x8004
-	.int gSpecialVar_0x8005
-	.int gSpecialVar_0x8006
-	.int gSpecialVar_0x8007
-	.int gSpecialVar_0x8008
-	.int gSpecialVar_0x8009
-	.int gSpecialVar_0x800A
-	.int gSpecialVar_0x800B
-	.int gSpecialVar_Facing
-	.int gSpecialVar_Result
-	.int gSpecialVar_ItemId
-	.int gSpecialVar_LastTalked
-	.int gSpecialVar_ContestRank
-	.int gSpecialVar_ContestCategory
-	.int gSpecialVar_MonBoxId
-	.int gSpecialVar_MonBoxPos
-	.int gSpecialVar_Unused_0x8014
-	.int gTrainerBattleOpponent_A
+	ptr_word gSpecialVar_0x8000
+	ptr_word gSpecialVar_0x8001
+	ptr_word gSpecialVar_0x8002
+	ptr_word gSpecialVar_0x8003
+	ptr_word gSpecialVar_0x8004
+	ptr_word gSpecialVar_0x8005
+	ptr_word gSpecialVar_0x8006
+	ptr_word gSpecialVar_0x8007
+	ptr_word gSpecialVar_0x8008
+	ptr_word gSpecialVar_0x8009
+	ptr_word gSpecialVar_0x800A
+	ptr_word gSpecialVar_0x800B
+	ptr_word gSpecialVar_Facing
+	ptr_word gSpecialVar_Result
+	ptr_word gSpecialVar_ItemId
+	ptr_word gSpecialVar_LastTalked
+	ptr_word gSpecialVar_ContestRank
+	ptr_word gSpecialVar_ContestCategory
+	ptr_word gSpecialVar_MonBoxId
+	ptr_word gSpecialVar_MonBoxPos
+	ptr_word gSpecialVar_Unused_0x8014
+	ptr_word gTrainerBattleOpponent_A
 
 	.include "data/specials.inc"
 
+	ptr_align
 gStdScripts::
-	.int Std_ObtainItem              /* STD_OBTAIN_ITEM*/
-	.int Std_FindItem                /* STD_FIND_ITEM*/
-	.int Std_MsgboxNPC               /* MSGBOX_NPC*/
-	.int Std_MsgboxSign              /* MSGBOX_SIGN*/
-	.int Std_MsgboxDefault           /* MSGBOX_DEFAULT*/
-	.int Std_MsgboxYesNo             /* MSGBOX_YESNO*/
-	.int Std_MsgboxAutoclose         /* MSGBOX_AUTOCLOSE*/
-	.int Std_ObtainDecoration        /* STD_OBTAIN_DECORATION*/
-	.int Std_RegisteredInMatchCall   /* STD_REGISTER_MATCH_CALL*/
-	.int Std_MsgboxGetPoints         /* MSGBOX_GETPOINTS*/
-	.int Std_MsgboxPokenav           /* MSGBOX_POKENAV*/
+	ptr_word Std_ObtainItem              /* STD_OBTAIN_ITEM*/
+	ptr_word Std_FindItem                /* STD_FIND_ITEM*/
+	ptr_word Std_MsgboxNPC               /* MSGBOX_NPC*/
+	ptr_word Std_MsgboxSign              /* MSGBOX_SIGN*/
+	ptr_word Std_MsgboxDefault           /* MSGBOX_DEFAULT*/
+	ptr_word Std_MsgboxYesNo             /* MSGBOX_YESNO*/
+	ptr_word Std_MsgboxAutoclose         /* MSGBOX_AUTOCLOSE*/
+	ptr_word Std_ObtainDecoration        /* STD_OBTAIN_DECORATION*/
+	ptr_word Std_RegisteredInMatchCall   /* STD_REGISTER_MATCH_CALL*/
+	ptr_word Std_MsgboxGetPoints         /* MSGBOX_GETPOINTS*/
+	ptr_word Std_MsgboxPokenav           /* MSGBOX_POKENAV*/
 gStdScripts_End::
 
 	.include "data/maps/PetalburgCity/scripts.inc"

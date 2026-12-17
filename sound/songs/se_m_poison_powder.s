@@ -43,7 +43,7 @@ se_m_poison_powder_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_poison_powder:
 	.byte	1	/* NumTrks*/
@@ -51,8 +51,8 @@ se_m_poison_powder:
 	.byte	se_m_poison_powder_pri	/* Priority*/
 	.byte	se_m_poison_powder_rev	/* Reverb.*/
 
-	.int	se_m_poison_powder_grp
+	ptr_word	se_m_poison_powder_grp
 
-	.int	se_m_poison_powder_1
+	ptr_word	se_m_poison_powder_1
 
 	.end

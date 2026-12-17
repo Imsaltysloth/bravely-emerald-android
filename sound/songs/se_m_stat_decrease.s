@@ -255,7 +255,7 @@ se_m_stat_decrease_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_stat_decrease:
 	.byte	2	/* NumTrks*/
@@ -263,9 +263,9 @@ se_m_stat_decrease:
 	.byte	se_m_stat_decrease_pri	/* Priority*/
 	.byte	se_m_stat_decrease_rev	/* Reverb.*/
 
-	.int	se_m_stat_decrease_grp
+	ptr_word	se_m_stat_decrease_grp
 
-	.int	se_m_stat_decrease_1
-	.int	se_m_stat_decrease_2
+	ptr_word	se_m_stat_decrease_1
+	ptr_word	se_m_stat_decrease_2
 
 	.end

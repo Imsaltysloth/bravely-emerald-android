@@ -111,7 +111,7 @@ se_m_yawn_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_yawn:
 	.byte	2	/* NumTrks*/
@@ -119,9 +119,9 @@ se_m_yawn:
 	.byte	se_m_yawn_pri	/* Priority*/
 	.byte	se_m_yawn_rev	/* Reverb.*/
 
-	.int	se_m_yawn_grp
+	ptr_word	se_m_yawn_grp
 
-	.int	se_m_yawn_1
-	.int	se_m_yawn_2
+	ptr_word	se_m_yawn_1
+	ptr_word	se_m_yawn_2
 
 	.end

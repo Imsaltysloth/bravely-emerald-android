@@ -12,40 +12,44 @@
 	.section script_data, "aw"
 
 	.align 2
+	ptr_align
 gBattlescriptsForBallThrow::
-	.int BattleScript_BallThrow        /* ITEM_NONE*/
-	.int BattleScript_BallThrow        /* ITEM_MASTER_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_ULTRA_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_GREAT_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_POKE_BALL*/
-	.int BattleScript_SafariBallThrow  /* ITEM_SAFARI_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_NET_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_DIVE_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_NEST_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_REPEAT_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_TIMER_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_LUXURY_BALL*/
-	.int BattleScript_BallThrow        /* ITEM_PREMIER_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_NONE*/
+	ptr_word BattleScript_BallThrow        /* ITEM_MASTER_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_ULTRA_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_GREAT_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_POKE_BALL*/
+	ptr_word BattleScript_SafariBallThrow  /* ITEM_SAFARI_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_NET_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_DIVE_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_NEST_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_REPEAT_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_TIMER_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_LUXURY_BALL*/
+	ptr_word BattleScript_BallThrow        /* ITEM_PREMIER_BALL*/
 
 	.align 2
+	ptr_align
 gBattlescriptsForUsingItem::
-	.int BattleScript_PlayerUsesItem
-	.int BattleScript_OpponentUsesHealItem        /* AI_ITEM_FULL_RESTORE*/
-	.int BattleScript_OpponentUsesHealItem        /* AI_ITEM_HEAL_HP*/
-	.int BattleScript_OpponentUsesStatusCureItem  /* AI_ITEM_CURE_CONDITION*/
-	.int BattleScript_OpponentUsesXItem           /* AI_ITEM_X_STAT*/
-	.int BattleScript_OpponentUsesGuardSpec       /* AI_ITEM_GUARD_SPEC*/
+	ptr_word BattleScript_PlayerUsesItem
+	ptr_word BattleScript_OpponentUsesHealItem        /* AI_ITEM_FULL_RESTORE*/
+	ptr_word BattleScript_OpponentUsesHealItem        /* AI_ITEM_HEAL_HP*/
+	ptr_word BattleScript_OpponentUsesStatusCureItem  /* AI_ITEM_CURE_CONDITION*/
+	ptr_word BattleScript_OpponentUsesXItem           /* AI_ITEM_X_STAT*/
+	ptr_word BattleScript_OpponentUsesGuardSpec       /* AI_ITEM_GUARD_SPEC*/
 
 	.align 2
+	ptr_align
 gBattlescriptsForRunningByItem::
-	.int BattleScript_RunByUsingItem
+	ptr_word BattleScript_RunByUsingItem
 
 	.align 2
+	ptr_align
 gBattlescriptsForSafariActions::
-	.int BattleScript_ActionWatchesCarefully
-	.int BattleScript_ActionGetNear
-	.int BattleScript_ActionThrowPokeblock
-	.int BattleScript_ActionWallyThrow
+	ptr_word BattleScript_ActionWatchesCarefully
+	ptr_word BattleScript_ActionGetNear
+	ptr_word BattleScript_ActionThrowPokeblock
+	ptr_word BattleScript_ActionWallyThrow
 
 BattleScript_BallThrow::
 	jumpifword CMP_COMMON_BITS, gBattleTypeFlags, BATTLE_TYPE_WALLY_TUTORIAL, BattleScript_BallThrowByWally

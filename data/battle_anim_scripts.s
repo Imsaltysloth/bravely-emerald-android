@@ -15,411 +15,415 @@ gMovesWithQuietBGM::
 	.short MOVE_SING, MOVE_PERISH_SONG, MOVE_GRASS_WHISTLE, 0xFFFF
 
 	.align 2
+	ptr_align
 gBattleAnims_Moves::
-	.int Move_NONE
-	.int Move_POUND
-	.int Move_KARATE_CHOP
-	.int Move_DOUBLE_SLAP
-	.int Move_COMET_PUNCH
-	.int Move_MEGA_PUNCH
-	.int Move_PAY_DAY
-	.int Move_FIRE_PUNCH
-	.int Move_ICE_PUNCH
-	.int Move_THUNDER_PUNCH
-	.int Move_SCRATCH
-	.int Move_VICE_GRIP
-	.int Move_GUILLOTINE
-	.int Move_RAZOR_WIND
-	.int Move_SWORDS_DANCE
-	.int Move_CUT
-	.int Move_GUST
-	.int Move_WING_ATTACK
-	.int Move_WHIRLWIND
-	.int Move_FLY
-	.int Move_BIND
-	.int Move_SLAM
-	.int Move_VINE_WHIP
-	.int Move_STOMP
-	.int Move_DOUBLE_KICK
-	.int Move_MEGA_KICK
-	.int Move_JUMP_KICK
-	.int Move_ROLLING_KICK
-	.int Move_SAND_ATTACK
-	.int Move_HEADBUTT
-	.int Move_HORN_ATTACK
-	.int Move_FURY_ATTACK
-	.int Move_HORN_DRILL
-	.int Move_TACKLE
-	.int Move_BODY_SLAM
-	.int Move_WRAP
-	.int Move_TAKE_DOWN
-	.int Move_THRASH
-	.int Move_DOUBLE_EDGE
-	.int Move_TAIL_WHIP
-	.int Move_POISON_STING
-	.int Move_TWINEEDLE
-	.int Move_PIN_MISSILE
-	.int Move_LEER
-	.int Move_BITE
-	.int Move_GROWL
-	.int Move_ROAR
-	.int Move_SING
-	.int Move_SUPERSONIC
-	.int Move_SONIC_BOOM
-	.int Move_DISABLE
-	.int Move_ACID
-	.int Move_EMBER
-	.int Move_FLAMETHROWER
-	.int Move_MIST
-	.int Move_WATER_GUN
-	.int Move_HYDRO_PUMP
-	.int Move_SURF
-	.int Move_ICE_BEAM
-	.int Move_BLIZZARD
-	.int Move_PSYBEAM
-	.int Move_BUBBLE_BEAM
-	.int Move_AURORA_BEAM
-	.int Move_HYPER_BEAM
-	.int Move_PECK
-	.int Move_DRILL_PECK
-	.int Move_SUBMISSION
-	.int Move_LOW_KICK
-	.int Move_COUNTER
-	.int Move_SEISMIC_TOSS
-	.int Move_STRENGTH
-	.int Move_ABSORB
-	.int Move_MEGA_DRAIN
-	.int Move_LEECH_SEED
-	.int Move_GROWTH
-	.int Move_RAZOR_LEAF
-	.int Move_SOLAR_BEAM
-	.int Move_POISON_POWDER
-	.int Move_STUN_SPORE
-	.int Move_SLEEP_POWDER
-	.int Move_PETAL_DANCE
-	.int Move_STRING_SHOT
-	.int Move_DRAGON_RAGE
-	.int Move_FIRE_SPIN
-	.int Move_THUNDER_SHOCK
-	.int Move_THUNDERBOLT
-	.int Move_THUNDER_WAVE
-	.int Move_THUNDER
-	.int Move_ROCK_THROW
-	.int Move_EARTHQUAKE
-	.int Move_FISSURE
-	.int Move_DIG
-	.int Move_TOXIC
-	.int Move_CONFUSION
-	.int Move_PSYCHIC
-	.int Move_HYPNOSIS
-	.int Move_MEDITATE
-	.int Move_AGILITY
-	.int Move_QUICK_ATTACK
-	.int Move_RAGE
-	.int Move_TELEPORT
-	.int Move_NIGHT_SHADE
-	.int Move_MIMIC
-	.int Move_SCREECH
-	.int Move_DOUBLE_TEAM
-	.int Move_RECOVER
-	.int Move_HARDEN
-	.int Move_MINIMIZE
-	.int Move_SMOKESCREEN
-	.int Move_CONFUSE_RAY
-	.int Move_WITHDRAW
-	.int Move_DEFENSE_CURL
-	.int Move_BARRIER
-	.int Move_LIGHT_SCREEN
-	.int Move_HAZE
-	.int Move_REFLECT
-	.int Move_FOCUS_ENERGY
-	.int Move_BIDE
-	.int Move_METRONOME
-	.int Move_MIRROR_MOVE /* doesnt have an actual animation*/
-	.int Move_SELF_DESTRUCT
-	.int Move_EGG_BOMB
-	.int Move_LICK
-	.int Move_SMOG
-	.int Move_SLUDGE
-	.int Move_BONE_CLUB
-	.int Move_FIRE_BLAST
-	.int Move_WATERFALL
-	.int Move_CLAMP
-	.int Move_SWIFT
-	.int Move_SKULL_BASH
-	.int Move_SPIKE_CANNON
-	.int Move_CONSTRICT
-	.int Move_AMNESIA
-	.int Move_KINESIS
-	.int Move_SOFT_BOILED
-	.int Move_HI_JUMP_KICK
-	.int Move_GLARE
-	.int Move_DREAM_EATER
-	.int Move_POISON_GAS
-	.int Move_BARRAGE
-	.int Move_LEECH_LIFE
-	.int Move_LOVELY_KISS
-	.int Move_SKY_ATTACK
-	.int Move_TRANSFORM
-	.int Move_BUBBLE
-	.int Move_DIZZY_PUNCH
-	.int Move_SPORE
-	.int Move_FLASH
-	.int Move_PSYWAVE
-	.int Move_SPLASH
-	.int Move_ACID_ARMOR
-	.int Move_CRABHAMMER
-	.int Move_EXPLOSION
-	.int Move_FURY_SWIPES
-	.int Move_BONEMERANG
-	.int Move_REST
-	.int Move_ROCK_SLIDE
-	.int Move_HYPER_FANG
-	.int Move_SHARPEN
-	.int Move_CONVERSION
-	.int Move_TRI_ATTACK
-	.int Move_SUPER_FANG
-	.int Move_SLASH
-	.int Move_SUBSTITUTE
-	.int Move_STRUGGLE
-	.int Move_SKETCH
-	.int Move_TRIPLE_KICK
-	.int Move_THIEF
-	.int Move_SPIDER_WEB
-	.int Move_MIND_READER
-	.int Move_NIGHTMARE
-	.int Move_FLAME_WHEEL
-	.int Move_SNORE
-	.int Move_CURSE
-	.int Move_FLAIL
-	.int Move_CONVERSION_2
-	.int Move_AEROBLAST
-	.int Move_COTTON_SPORE
-	.int Move_REVERSAL
-	.int Move_SPITE
-	.int Move_POWDER_SNOW
-	.int Move_PROTECT
-	.int Move_MACH_PUNCH
-	.int Move_SCARY_FACE
-	.int Move_FAINT_ATTACK
-	.int Move_SWEET_KISS
-	.int Move_BELLY_DRUM
-	.int Move_SLUDGE_BOMB
-	.int Move_MUD_SLAP
-	.int Move_OCTAZOOKA
-	.int Move_SPIKES
-	.int Move_ZAP_CANNON
-	.int Move_FORESIGHT
-	.int Move_DESTINY_BOND
-	.int Move_PERISH_SONG
-	.int Move_ICY_WIND
-	.int Move_DETECT
-	.int Move_BONE_RUSH
-	.int Move_LOCK_ON
-	.int Move_OUTRAGE
-	.int Move_SANDSTORM
-	.int Move_GIGA_DRAIN
-	.int Move_ENDURE
-	.int Move_CHARM
-	.int Move_ROLLOUT
-	.int Move_FALSE_SWIPE
-	.int Move_SWAGGER
-	.int Move_MILK_DRINK
-	.int Move_SPARK
-	.int Move_FURY_CUTTER
-	.int Move_STEEL_WING
-	.int Move_MEAN_LOOK
-	.int Move_ATTRACT
-	.int Move_SLEEP_TALK
-	.int Move_HEAL_BELL
-	.int Move_RETURN
-	.int Move_PRESENT
-	.int Move_FRUSTRATION
-	.int Move_SAFEGUARD
-	.int Move_PAIN_SPLIT
-	.int Move_SACRED_FIRE
-	.int Move_MAGNITUDE
-	.int Move_DYNAMIC_PUNCH
-	.int Move_MEGAHORN
-	.int Move_DRAGON_BREATH
-	.int Move_BATON_PASS
-	.int Move_ENCORE
-	.int Move_PURSUIT
-	.int Move_RAPID_SPIN
-	.int Move_SWEET_SCENT
-	.int Move_IRON_TAIL
-	.int Move_METAL_CLAW
-	.int Move_VITAL_THROW
-	.int Move_MORNING_SUN
-	.int Move_SYNTHESIS
-	.int Move_MOONLIGHT
-	.int Move_HIDDEN_POWER
-	.int Move_CROSS_CHOP
-	.int Move_TWISTER
-	.int Move_RAIN_DANCE
-	.int Move_SUNNY_DAY
-	.int Move_CRUNCH
-	.int Move_MIRROR_COAT
-	.int Move_PSYCH_UP
-	.int Move_EXTREME_SPEED
-	.int Move_ANCIENT_POWER
-	.int Move_SHADOW_BALL
-	.int Move_FUTURE_SIGHT
-	.int Move_ROCK_SMASH
-	.int Move_WHIRLPOOL
-	.int Move_BEAT_UP
-	.int Move_FAKE_OUT
-	.int Move_UPROAR
-	.int Move_STOCKPILE
-	.int Move_SPIT_UP
-	.int Move_SWALLOW
-	.int Move_HEAT_WAVE
-	.int Move_HAIL
-	.int Move_TORMENT
-	.int Move_FLATTER
-	.int Move_WILL_O_WISP
-	.int Move_MEMENTO
-	.int Move_FACADE
-	.int Move_FOCUS_PUNCH
-	.int Move_SMELLING_SALT
-	.int Move_FOLLOW_ME
-	.int Move_NATURE_POWER
-	.int Move_CHARGE
-	.int Move_TAUNT
-	.int Move_HELPING_HAND
-	.int Move_TRICK
-	.int Move_ROLE_PLAY
-	.int Move_WISH
-	.int Move_ASSIST
-	.int Move_INGRAIN
-	.int Move_SUPERPOWER
-	.int Move_MAGIC_COAT
-	.int Move_RECYCLE
-	.int Move_REVENGE
-	.int Move_BRICK_BREAK
-	.int Move_YAWN
-	.int Move_KNOCK_OFF
-	.int Move_ENDEAVOR
-	.int Move_ERUPTION
-	.int Move_SKILL_SWAP
-	.int Move_IMPRISON
-	.int Move_REFRESH
-	.int Move_GRUDGE
-	.int Move_SNATCH
-	.int Move_SECRET_POWER
-	.int Move_DIVE
-	.int Move_ARM_THRUST
-	.int Move_CAMOUFLAGE
-	.int Move_TAIL_GLOW
-	.int Move_LUSTER_PURGE
-	.int Move_MIST_BALL
-	.int Move_FEATHER_DANCE
-	.int Move_TEETER_DANCE
-	.int Move_BLAZE_KICK
-	.int Move_MUD_SPORT
-	.int Move_ICE_BALL
-	.int Move_NEEDLE_ARM
-	.int Move_SLACK_OFF
-	.int Move_HYPER_VOICE
-	.int Move_POISON_FANG
-	.int Move_CRUSH_CLAW
-	.int Move_BLAST_BURN
-	.int Move_HYDRO_CANNON
-	.int Move_METEOR_MASH
-	.int Move_ASTONISH
-	.int Move_WEATHER_BALL
-	.int Move_AROMATHERAPY
-	.int Move_FAKE_TEARS
-	.int Move_AIR_CUTTER
-	.int Move_OVERHEAT
-	.int Move_ODOR_SLEUTH
-	.int Move_ROCK_TOMB
-	.int Move_SILVER_WIND
-	.int Move_METAL_SOUND
-	.int Move_GRASS_WHISTLE
-	.int Move_TICKLE
-	.int Move_COSMIC_POWER
-	.int Move_WATER_SPOUT
-	.int Move_SIGNAL_BEAM
-	.int Move_SHADOW_PUNCH
-	.int Move_EXTRASENSORY
-	.int Move_SKY_UPPERCUT
-	.int Move_SAND_TOMB
-	.int Move_SHEER_COLD
-	.int Move_MUDDY_WATER
-	.int Move_BULLET_SEED
-	.int Move_AERIAL_ACE
-	.int Move_ICICLE_SPEAR
-	.int Move_IRON_DEFENSE
-	.int Move_BLOCK
-	.int Move_HOWL
-	.int Move_DRAGON_CLAW
-	.int Move_FRENZY_PLANT
-	.int Move_BULK_UP
-	.int Move_BOUNCE
-	.int Move_MUD_SHOT
-	.int Move_POISON_TAIL
-	.int Move_COVET
-	.int Move_VOLT_TACKLE
-	.int Move_MAGICAL_LEAF
-	.int Move_WATER_SPORT
-	.int Move_CALM_MIND
-	.int Move_LEAF_BLADE
-	.int Move_DRAGON_DANCE
-	.int Move_ROCK_BLAST
-	.int Move_SHOCK_WAVE
-	.int Move_WATER_PULSE
-	.int Move_DOOM_DESIRE
-	.int Move_PSYCHO_BOOST
-	.int Move_COUNT /* cannot be reached, because last move is Psycho Boost*/
+	ptr_word Move_NONE
+	ptr_word Move_POUND
+	ptr_word Move_KARATE_CHOP
+	ptr_word Move_DOUBLE_SLAP
+	ptr_word Move_COMET_PUNCH
+	ptr_word Move_MEGA_PUNCH
+	ptr_word Move_PAY_DAY
+	ptr_word Move_FIRE_PUNCH
+	ptr_word Move_ICE_PUNCH
+	ptr_word Move_THUNDER_PUNCH
+	ptr_word Move_SCRATCH
+	ptr_word Move_VICE_GRIP
+	ptr_word Move_GUILLOTINE
+	ptr_word Move_RAZOR_WIND
+	ptr_word Move_SWORDS_DANCE
+	ptr_word Move_CUT
+	ptr_word Move_GUST
+	ptr_word Move_WING_ATTACK
+	ptr_word Move_WHIRLWIND
+	ptr_word Move_FLY
+	ptr_word Move_BIND
+	ptr_word Move_SLAM
+	ptr_word Move_VINE_WHIP
+	ptr_word Move_STOMP
+	ptr_word Move_DOUBLE_KICK
+	ptr_word Move_MEGA_KICK
+	ptr_word Move_JUMP_KICK
+	ptr_word Move_ROLLING_KICK
+	ptr_word Move_SAND_ATTACK
+	ptr_word Move_HEADBUTT
+	ptr_word Move_HORN_ATTACK
+	ptr_word Move_FURY_ATTACK
+	ptr_word Move_HORN_DRILL
+	ptr_word Move_TACKLE
+	ptr_word Move_BODY_SLAM
+	ptr_word Move_WRAP
+	ptr_word Move_TAKE_DOWN
+	ptr_word Move_THRASH
+	ptr_word Move_DOUBLE_EDGE
+	ptr_word Move_TAIL_WHIP
+	ptr_word Move_POISON_STING
+	ptr_word Move_TWINEEDLE
+	ptr_word Move_PIN_MISSILE
+	ptr_word Move_LEER
+	ptr_word Move_BITE
+	ptr_word Move_GROWL
+	ptr_word Move_ROAR
+	ptr_word Move_SING
+	ptr_word Move_SUPERSONIC
+	ptr_word Move_SONIC_BOOM
+	ptr_word Move_DISABLE
+	ptr_word Move_ACID
+	ptr_word Move_EMBER
+	ptr_word Move_FLAMETHROWER
+	ptr_word Move_MIST
+	ptr_word Move_WATER_GUN
+	ptr_word Move_HYDRO_PUMP
+	ptr_word Move_SURF
+	ptr_word Move_ICE_BEAM
+	ptr_word Move_BLIZZARD
+	ptr_word Move_PSYBEAM
+	ptr_word Move_BUBBLE_BEAM
+	ptr_word Move_AURORA_BEAM
+	ptr_word Move_HYPER_BEAM
+	ptr_word Move_PECK
+	ptr_word Move_DRILL_PECK
+	ptr_word Move_SUBMISSION
+	ptr_word Move_LOW_KICK
+	ptr_word Move_COUNTER
+	ptr_word Move_SEISMIC_TOSS
+	ptr_word Move_STRENGTH
+	ptr_word Move_ABSORB
+	ptr_word Move_MEGA_DRAIN
+	ptr_word Move_LEECH_SEED
+	ptr_word Move_GROWTH
+	ptr_word Move_RAZOR_LEAF
+	ptr_word Move_SOLAR_BEAM
+	ptr_word Move_POISON_POWDER
+	ptr_word Move_STUN_SPORE
+	ptr_word Move_SLEEP_POWDER
+	ptr_word Move_PETAL_DANCE
+	ptr_word Move_STRING_SHOT
+	ptr_word Move_DRAGON_RAGE
+	ptr_word Move_FIRE_SPIN
+	ptr_word Move_THUNDER_SHOCK
+	ptr_word Move_THUNDERBOLT
+	ptr_word Move_THUNDER_WAVE
+	ptr_word Move_THUNDER
+	ptr_word Move_ROCK_THROW
+	ptr_word Move_EARTHQUAKE
+	ptr_word Move_FISSURE
+	ptr_word Move_DIG
+	ptr_word Move_TOXIC
+	ptr_word Move_CONFUSION
+	ptr_word Move_PSYCHIC
+	ptr_word Move_HYPNOSIS
+	ptr_word Move_MEDITATE
+	ptr_word Move_AGILITY
+	ptr_word Move_QUICK_ATTACK
+	ptr_word Move_RAGE
+	ptr_word Move_TELEPORT
+	ptr_word Move_NIGHT_SHADE
+	ptr_word Move_MIMIC
+	ptr_word Move_SCREECH
+	ptr_word Move_DOUBLE_TEAM
+	ptr_word Move_RECOVER
+	ptr_word Move_HARDEN
+	ptr_word Move_MINIMIZE
+	ptr_word Move_SMOKESCREEN
+	ptr_word Move_CONFUSE_RAY
+	ptr_word Move_WITHDRAW
+	ptr_word Move_DEFENSE_CURL
+	ptr_word Move_BARRIER
+	ptr_word Move_LIGHT_SCREEN
+	ptr_word Move_HAZE
+	ptr_word Move_REFLECT
+	ptr_word Move_FOCUS_ENERGY
+	ptr_word Move_BIDE
+	ptr_word Move_METRONOME
+	ptr_word Move_MIRROR_MOVE /* doesnt have an actual animation*/
+	ptr_word Move_SELF_DESTRUCT
+	ptr_word Move_EGG_BOMB
+	ptr_word Move_LICK
+	ptr_word Move_SMOG
+	ptr_word Move_SLUDGE
+	ptr_word Move_BONE_CLUB
+	ptr_word Move_FIRE_BLAST
+	ptr_word Move_WATERFALL
+	ptr_word Move_CLAMP
+	ptr_word Move_SWIFT
+	ptr_word Move_SKULL_BASH
+	ptr_word Move_SPIKE_CANNON
+	ptr_word Move_CONSTRICT
+	ptr_word Move_AMNESIA
+	ptr_word Move_KINESIS
+	ptr_word Move_SOFT_BOILED
+	ptr_word Move_HI_JUMP_KICK
+	ptr_word Move_GLARE
+	ptr_word Move_DREAM_EATER
+	ptr_word Move_POISON_GAS
+	ptr_word Move_BARRAGE
+	ptr_word Move_LEECH_LIFE
+	ptr_word Move_LOVELY_KISS
+	ptr_word Move_SKY_ATTACK
+	ptr_word Move_TRANSFORM
+	ptr_word Move_BUBBLE
+	ptr_word Move_DIZZY_PUNCH
+	ptr_word Move_SPORE
+	ptr_word Move_FLASH
+	ptr_word Move_PSYWAVE
+	ptr_word Move_SPLASH
+	ptr_word Move_ACID_ARMOR
+	ptr_word Move_CRABHAMMER
+	ptr_word Move_EXPLOSION
+	ptr_word Move_FURY_SWIPES
+	ptr_word Move_BONEMERANG
+	ptr_word Move_REST
+	ptr_word Move_ROCK_SLIDE
+	ptr_word Move_HYPER_FANG
+	ptr_word Move_SHARPEN
+	ptr_word Move_CONVERSION
+	ptr_word Move_TRI_ATTACK
+	ptr_word Move_SUPER_FANG
+	ptr_word Move_SLASH
+	ptr_word Move_SUBSTITUTE
+	ptr_word Move_STRUGGLE
+	ptr_word Move_SKETCH
+	ptr_word Move_TRIPLE_KICK
+	ptr_word Move_THIEF
+	ptr_word Move_SPIDER_WEB
+	ptr_word Move_MIND_READER
+	ptr_word Move_NIGHTMARE
+	ptr_word Move_FLAME_WHEEL
+	ptr_word Move_SNORE
+	ptr_word Move_CURSE
+	ptr_word Move_FLAIL
+	ptr_word Move_CONVERSION_2
+	ptr_word Move_AEROBLAST
+	ptr_word Move_COTTON_SPORE
+	ptr_word Move_REVERSAL
+	ptr_word Move_SPITE
+	ptr_word Move_POWDER_SNOW
+	ptr_word Move_PROTECT
+	ptr_word Move_MACH_PUNCH
+	ptr_word Move_SCARY_FACE
+	ptr_word Move_FAINT_ATTACK
+	ptr_word Move_SWEET_KISS
+	ptr_word Move_BELLY_DRUM
+	ptr_word Move_SLUDGE_BOMB
+	ptr_word Move_MUD_SLAP
+	ptr_word Move_OCTAZOOKA
+	ptr_word Move_SPIKES
+	ptr_word Move_ZAP_CANNON
+	ptr_word Move_FORESIGHT
+	ptr_word Move_DESTINY_BOND
+	ptr_word Move_PERISH_SONG
+	ptr_word Move_ICY_WIND
+	ptr_word Move_DETECT
+	ptr_word Move_BONE_RUSH
+	ptr_word Move_LOCK_ON
+	ptr_word Move_OUTRAGE
+	ptr_word Move_SANDSTORM
+	ptr_word Move_GIGA_DRAIN
+	ptr_word Move_ENDURE
+	ptr_word Move_CHARM
+	ptr_word Move_ROLLOUT
+	ptr_word Move_FALSE_SWIPE
+	ptr_word Move_SWAGGER
+	ptr_word Move_MILK_DRINK
+	ptr_word Move_SPARK
+	ptr_word Move_FURY_CUTTER
+	ptr_word Move_STEEL_WING
+	ptr_word Move_MEAN_LOOK
+	ptr_word Move_ATTRACT
+	ptr_word Move_SLEEP_TALK
+	ptr_word Move_HEAL_BELL
+	ptr_word Move_RETURN
+	ptr_word Move_PRESENT
+	ptr_word Move_FRUSTRATION
+	ptr_word Move_SAFEGUARD
+	ptr_word Move_PAIN_SPLIT
+	ptr_word Move_SACRED_FIRE
+	ptr_word Move_MAGNITUDE
+	ptr_word Move_DYNAMIC_PUNCH
+	ptr_word Move_MEGAHORN
+	ptr_word Move_DRAGON_BREATH
+	ptr_word Move_BATON_PASS
+	ptr_word Move_ENCORE
+	ptr_word Move_PURSUIT
+	ptr_word Move_RAPID_SPIN
+	ptr_word Move_SWEET_SCENT
+	ptr_word Move_IRON_TAIL
+	ptr_word Move_METAL_CLAW
+	ptr_word Move_VITAL_THROW
+	ptr_word Move_MORNING_SUN
+	ptr_word Move_SYNTHESIS
+	ptr_word Move_MOONLIGHT
+	ptr_word Move_HIDDEN_POWER
+	ptr_word Move_CROSS_CHOP
+	ptr_word Move_TWISTER
+	ptr_word Move_RAIN_DANCE
+	ptr_word Move_SUNNY_DAY
+	ptr_word Move_CRUNCH
+	ptr_word Move_MIRROR_COAT
+	ptr_word Move_PSYCH_UP
+	ptr_word Move_EXTREME_SPEED
+	ptr_word Move_ANCIENT_POWER
+	ptr_word Move_SHADOW_BALL
+	ptr_word Move_FUTURE_SIGHT
+	ptr_word Move_ROCK_SMASH
+	ptr_word Move_WHIRLPOOL
+	ptr_word Move_BEAT_UP
+	ptr_word Move_FAKE_OUT
+	ptr_word Move_UPROAR
+	ptr_word Move_STOCKPILE
+	ptr_word Move_SPIT_UP
+	ptr_word Move_SWALLOW
+	ptr_word Move_HEAT_WAVE
+	ptr_word Move_HAIL
+	ptr_word Move_TORMENT
+	ptr_word Move_FLATTER
+	ptr_word Move_WILL_O_WISP
+	ptr_word Move_MEMENTO
+	ptr_word Move_FACADE
+	ptr_word Move_FOCUS_PUNCH
+	ptr_word Move_SMELLING_SALT
+	ptr_word Move_FOLLOW_ME
+	ptr_word Move_NATURE_POWER
+	ptr_word Move_CHARGE
+	ptr_word Move_TAUNT
+	ptr_word Move_HELPING_HAND
+	ptr_word Move_TRICK
+	ptr_word Move_ROLE_PLAY
+	ptr_word Move_WISH
+	ptr_word Move_ASSIST
+	ptr_word Move_INGRAIN
+	ptr_word Move_SUPERPOWER
+	ptr_word Move_MAGIC_COAT
+	ptr_word Move_RECYCLE
+	ptr_word Move_REVENGE
+	ptr_word Move_BRICK_BREAK
+	ptr_word Move_YAWN
+	ptr_word Move_KNOCK_OFF
+	ptr_word Move_ENDEAVOR
+	ptr_word Move_ERUPTION
+	ptr_word Move_SKILL_SWAP
+	ptr_word Move_IMPRISON
+	ptr_word Move_REFRESH
+	ptr_word Move_GRUDGE
+	ptr_word Move_SNATCH
+	ptr_word Move_SECRET_POWER
+	ptr_word Move_DIVE
+	ptr_word Move_ARM_THRUST
+	ptr_word Move_CAMOUFLAGE
+	ptr_word Move_TAIL_GLOW
+	ptr_word Move_LUSTER_PURGE
+	ptr_word Move_MIST_BALL
+	ptr_word Move_FEATHER_DANCE
+	ptr_word Move_TEETER_DANCE
+	ptr_word Move_BLAZE_KICK
+	ptr_word Move_MUD_SPORT
+	ptr_word Move_ICE_BALL
+	ptr_word Move_NEEDLE_ARM
+	ptr_word Move_SLACK_OFF
+	ptr_word Move_HYPER_VOICE
+	ptr_word Move_POISON_FANG
+	ptr_word Move_CRUSH_CLAW
+	ptr_word Move_BLAST_BURN
+	ptr_word Move_HYDRO_CANNON
+	ptr_word Move_METEOR_MASH
+	ptr_word Move_ASTONISH
+	ptr_word Move_WEATHER_BALL
+	ptr_word Move_AROMATHERAPY
+	ptr_word Move_FAKE_TEARS
+	ptr_word Move_AIR_CUTTER
+	ptr_word Move_OVERHEAT
+	ptr_word Move_ODOR_SLEUTH
+	ptr_word Move_ROCK_TOMB
+	ptr_word Move_SILVER_WIND
+	ptr_word Move_METAL_SOUND
+	ptr_word Move_GRASS_WHISTLE
+	ptr_word Move_TICKLE
+	ptr_word Move_COSMIC_POWER
+	ptr_word Move_WATER_SPOUT
+	ptr_word Move_SIGNAL_BEAM
+	ptr_word Move_SHADOW_PUNCH
+	ptr_word Move_EXTRASENSORY
+	ptr_word Move_SKY_UPPERCUT
+	ptr_word Move_SAND_TOMB
+	ptr_word Move_SHEER_COLD
+	ptr_word Move_MUDDY_WATER
+	ptr_word Move_BULLET_SEED
+	ptr_word Move_AERIAL_ACE
+	ptr_word Move_ICICLE_SPEAR
+	ptr_word Move_IRON_DEFENSE
+	ptr_word Move_BLOCK
+	ptr_word Move_HOWL
+	ptr_word Move_DRAGON_CLAW
+	ptr_word Move_FRENZY_PLANT
+	ptr_word Move_BULK_UP
+	ptr_word Move_BOUNCE
+	ptr_word Move_MUD_SHOT
+	ptr_word Move_POISON_TAIL
+	ptr_word Move_COVET
+	ptr_word Move_VOLT_TACKLE
+	ptr_word Move_MAGICAL_LEAF
+	ptr_word Move_WATER_SPORT
+	ptr_word Move_CALM_MIND
+	ptr_word Move_LEAF_BLADE
+	ptr_word Move_DRAGON_DANCE
+	ptr_word Move_ROCK_BLAST
+	ptr_word Move_SHOCK_WAVE
+	ptr_word Move_WATER_PULSE
+	ptr_word Move_DOOM_DESIRE
+	ptr_word Move_PSYCHO_BOOST
+	ptr_word Move_COUNT /* cannot be reached, because last move is Psycho Boost*/
 
 	.align 2
+	ptr_align
 gBattleAnims_StatusConditions::
-	.int Status_Poison                    /* B_ANIM_STATUS_PSN*/
-	.int Status_Confusion                 /* B_ANIM_STATUS_CONFUSION*/
-	.int Status_Burn                      /* B_ANIM_STATUS_BRN*/
-	.int Status_Infatuation               /* B_ANIM_STATUS_INFATUATION*/
-	.int Status_Sleep                     /* B_ANIM_STATUS_SLP*/
-	.int Status_Paralysis                 /* B_ANIM_STATUS_PRZ*/
-	.int Status_Freeze                    /* B_ANIM_STATUS_FRZ*/
-	.int Status_Curse                     /* B_ANIM_STATUS_CURSED*/
-	.int Status_Nightmare                 /* B_ANIM_STATUS_NIGHTMARE*/
+	ptr_word Status_Poison                    /* B_ANIM_STATUS_PSN*/
+	ptr_word Status_Confusion                 /* B_ANIM_STATUS_CONFUSION*/
+	ptr_word Status_Burn                      /* B_ANIM_STATUS_BRN*/
+	ptr_word Status_Infatuation               /* B_ANIM_STATUS_INFATUATION*/
+	ptr_word Status_Sleep                     /* B_ANIM_STATUS_SLP*/
+	ptr_word Status_Paralysis                 /* B_ANIM_STATUS_PRZ*/
+	ptr_word Status_Freeze                    /* B_ANIM_STATUS_FRZ*/
+	ptr_word Status_Curse                     /* B_ANIM_STATUS_CURSED*/
+	ptr_word Status_Nightmare                 /* B_ANIM_STATUS_NIGHTMARE*/
 
 	.align 2
+	ptr_align
 gBattleAnims_General::
-	.int General_CastformChange           /* B_ANIM_CASTFORM_CHANGE*/
-	.int General_StatsChange              /* B_ANIM_STATS_CHANGE*/
-	.int General_SubstituteFade           /* B_ANIM_SUBSTITUTE_FADE*/
-	.int General_SubstituteAppear         /* B_ANIM_SUBSTITUTE_APPEAR*/
-	.int General_PokeblockThrow           /* B_ANIM_POKEBLOCK_THROW*/
-	.int General_ItemKnockoff             /* B_ANIM_ITEM_KNOCKOFF*/
-	.int General_TurnTrap                 /* B_ANIM_TURN_TRAP*/
-	.int General_HeldItemEffect           /* B_ANIM_HELD_ITEM_EFFECT*/
-	.int General_SmokeballEscape          /* B_ANIM_SMOKEBALL_ESCAPE*/
-	.int General_FocusBand                /* B_ANIM_FOCUS_BAND*/
-	.int General_Rain                     /* B_ANIM_RAIN_CONTINUES*/
-	.int General_Sun                      /* B_ANIM_SUN_CONTINUES*/
-	.int General_Sandstorm                /* B_ANIM_SANDSTORM_CONTINUES*/
-	.int General_Hail                     /* B_ANIM_HAIL_CONTINUES*/
-	.int General_LeechSeedDrain           /* B_ANIM_LEECH_SEED_DRAIN*/
-	.int General_MonHit                   /* B_ANIM_MON_HIT*/
-	.int General_ItemSteal                /* B_ANIM_ITEM_STEAL*/
-	.int General_SnatchMove               /* B_ANIM_SNATCH_MOVE*/
-	.int General_FutureSightHit           /* B_ANIM_FUTURE_SIGHT_HIT*/
-	.int General_DoomDesireHit            /* B_ANIM_DOOM_DESIRE_HIT*/
-	.int General_FocusPunchSetUp          /* B_ANIM_FOCUS_PUNCH_SETUP*/
-	.int General_IngrainHeal              /* B_ANIM_INGRAIN_HEAL*/
-	.int General_WishHeal                 /* B_ANIM_WISH_HEAL*/
+	ptr_word General_CastformChange           /* B_ANIM_CASTFORM_CHANGE*/
+	ptr_word General_StatsChange              /* B_ANIM_STATS_CHANGE*/
+	ptr_word General_SubstituteFade           /* B_ANIM_SUBSTITUTE_FADE*/
+	ptr_word General_SubstituteAppear         /* B_ANIM_SUBSTITUTE_APPEAR*/
+	ptr_word General_PokeblockThrow           /* B_ANIM_POKEBLOCK_THROW*/
+	ptr_word General_ItemKnockoff             /* B_ANIM_ITEM_KNOCKOFF*/
+	ptr_word General_TurnTrap                 /* B_ANIM_TURN_TRAP*/
+	ptr_word General_HeldItemEffect           /* B_ANIM_HELD_ITEM_EFFECT*/
+	ptr_word General_SmokeballEscape          /* B_ANIM_SMOKEBALL_ESCAPE*/
+	ptr_word General_FocusBand                /* B_ANIM_FOCUS_BAND*/
+	ptr_word General_Rain                     /* B_ANIM_RAIN_CONTINUES*/
+	ptr_word General_Sun                      /* B_ANIM_SUN_CONTINUES*/
+	ptr_word General_Sandstorm                /* B_ANIM_SANDSTORM_CONTINUES*/
+	ptr_word General_Hail                     /* B_ANIM_HAIL_CONTINUES*/
+	ptr_word General_LeechSeedDrain           /* B_ANIM_LEECH_SEED_DRAIN*/
+	ptr_word General_MonHit                   /* B_ANIM_MON_HIT*/
+	ptr_word General_ItemSteal                /* B_ANIM_ITEM_STEAL*/
+	ptr_word General_SnatchMove               /* B_ANIM_SNATCH_MOVE*/
+	ptr_word General_FutureSightHit           /* B_ANIM_FUTURE_SIGHT_HIT*/
+	ptr_word General_DoomDesireHit            /* B_ANIM_DOOM_DESIRE_HIT*/
+	ptr_word General_FocusPunchSetUp          /* B_ANIM_FOCUS_PUNCH_SETUP*/
+	ptr_word General_IngrainHeal              /* B_ANIM_INGRAIN_HEAL*/
+	ptr_word General_WishHeal                 /* B_ANIM_WISH_HEAL*/
 
 	.align 2
+	ptr_align
 gBattleAnims_Special::
-	.int Special_LevelUp                  /* B_ANIM_LVL_UP*/
-	.int Special_SwitchOutPlayerMon       /* B_ANIM_SWITCH_OUT_PLAYER_MON*/
-	.int Special_SwitchOutOpponentMon     /* B_ANIM_SWITCH_OUT_OPPONENT_MON*/
-	.int Special_BallThrow                /* B_ANIM_BALL_THROW*/
-	.int Special_BallThrowWithTrainer     /* B_ANIM_BALL_THROW_WITH_TRAINER*/
-	.int Special_SubstituteToMon          /* B_ANIM_SUBSTITUTE_TO_MON*/
-	.int Special_MonToSubstitute          /* B_ANIM_MON_TO_SUBSTITUTE*/
+	ptr_word Special_LevelUp                  /* B_ANIM_LVL_UP*/
+	ptr_word Special_SwitchOutPlayerMon       /* B_ANIM_SWITCH_OUT_PLAYER_MON*/
+	ptr_word Special_SwitchOutOpponentMon     /* B_ANIM_SWITCH_OUT_OPPONENT_MON*/
+	ptr_word Special_BallThrow                /* B_ANIM_BALL_THROW*/
+	ptr_word Special_BallThrowWithTrainer     /* B_ANIM_BALL_THROW_WITH_TRAINER*/
+	ptr_word Special_SubstituteToMon          /* B_ANIM_SUBSTITUTE_TO_MON*/
+	ptr_word Special_MonToSubstitute          /* B_ANIM_MON_TO_SUBSTITUTE*/
 
 Move_NONE:
 Move_MIRROR_MOVE:

@@ -31,7 +31,7 @@ se_dex_scroll_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_dex_scroll:
 	.byte	1	/* NumTrks*/
@@ -39,8 +39,8 @@ se_dex_scroll:
 	.byte	se_dex_scroll_pri	/* Priority*/
 	.byte	se_dex_scroll_rev	/* Reverb.*/
 
-	.int	se_dex_scroll_grp
+	ptr_word	se_dex_scroll_grp
 
-	.int	se_dex_scroll_1
+	ptr_word	se_dex_scroll_1
 
 	.end

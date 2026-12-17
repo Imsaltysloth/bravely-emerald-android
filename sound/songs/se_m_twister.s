@@ -194,7 +194,7 @@ se_m_twister_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_twister:
 	.byte	2	/* NumTrks*/
@@ -202,9 +202,9 @@ se_m_twister:
 	.byte	se_m_twister_pri	/* Priority*/
 	.byte	se_m_twister_rev	/* Reverb.*/
 
-	.int	se_m_twister_grp
+	ptr_word	se_m_twister_grp
 
-	.int	se_m_twister_1
-	.int	se_m_twister_2
+	ptr_word	se_m_twister_1
+	ptr_word	se_m_twister_2
 
 	.end

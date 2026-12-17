@@ -64,7 +64,7 @@ se_m_dizzy_punch_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_dizzy_punch:
 	.byte	1	/* NumTrks*/
@@ -72,8 +72,8 @@ se_m_dizzy_punch:
 	.byte	se_m_dizzy_punch_pri	/* Priority*/
 	.byte	se_m_dizzy_punch_rev	/* Reverb.*/
 
-	.int	se_m_dizzy_punch_grp
+	ptr_word	se_m_dizzy_punch_grp
 
-	.int	se_m_dizzy_punch_1
+	ptr_word	se_m_dizzy_punch_1
 
 	.end

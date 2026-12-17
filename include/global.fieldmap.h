@@ -95,7 +95,11 @@ struct ObjectEventTemplate
              //u16 padding2:8;
     /*0x0C*/ u16 trainerType;
     /*0x0E*/ u16 trainerRange_berryTreeId;
+#ifdef PORT64
+    /*0x10*/ u32 script; // 4-byte address: saved to flash and emitted by the map data (.int), see PTR32_*
+#else
     /*0x10*/ const u8 *script;
+#endif
     /*0x14*/ u16 flagId;
     /*0x16*/ //u8 padding3[2];
 };

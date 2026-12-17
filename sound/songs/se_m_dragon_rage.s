@@ -135,7 +135,7 @@ se_m_dragon_rage_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_dragon_rage:
 	.byte	1	/* NumTrks*/
@@ -143,8 +143,8 @@ se_m_dragon_rage:
 	.byte	se_m_dragon_rage_pri	/* Priority*/
 	.byte	se_m_dragon_rage_rev	/* Reverb.*/
 
-	.int	se_m_dragon_rage_grp
+	ptr_word	se_m_dragon_rage_grp
 
-	.int	se_m_dragon_rage_1
+	ptr_word	se_m_dragon_rage_1
 
 	.end

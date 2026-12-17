@@ -89,7 +89,7 @@ se_m_sacred_fire_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_sacred_fire:
 	.byte	2	/* NumTrks*/
@@ -97,9 +97,9 @@ se_m_sacred_fire:
 	.byte	se_m_sacred_fire_pri	/* Priority*/
 	.byte	se_m_sacred_fire_rev	/* Reverb.*/
 
-	.int	se_m_sacred_fire_grp
+	ptr_word	se_m_sacred_fire_grp
 
-	.int	se_m_sacred_fire_1
-	.int	se_m_sacred_fire_2
+	ptr_word	se_m_sacred_fire_1
+	ptr_word	se_m_sacred_fire_2
 
 	.end

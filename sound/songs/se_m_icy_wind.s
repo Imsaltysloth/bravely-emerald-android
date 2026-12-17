@@ -56,7 +56,7 @@ se_m_icy_wind_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_icy_wind:
 	.byte	2	/* NumTrks*/
@@ -64,9 +64,9 @@ se_m_icy_wind:
 	.byte	se_m_icy_wind_pri	/* Priority*/
 	.byte	se_m_icy_wind_rev	/* Reverb.*/
 
-	.int	se_m_icy_wind_grp
+	ptr_word	se_m_icy_wind_grp
 
-	.int	se_m_icy_wind_1
-	.int	se_m_icy_wind_2
+	ptr_word	se_m_icy_wind_1
+	ptr_word	se_m_icy_wind_2
 
 	.end

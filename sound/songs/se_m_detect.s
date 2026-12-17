@@ -80,7 +80,7 @@ se_m_detect_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_detect:
 	.byte	1	/* NumTrks*/
@@ -88,8 +88,8 @@ se_m_detect:
 	.byte	se_m_detect_pri	/* Priority*/
 	.byte	se_m_detect_rev	/* Reverb.*/
 
-	.int	se_m_detect_grp
+	ptr_word	se_m_detect_grp
 
-	.int	se_m_detect_1
+	ptr_word	se_m_detect_1
 
 	.end

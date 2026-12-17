@@ -207,7 +207,7 @@ se_m_reflect_2_000:
 	.byte	W02
 	.byte	PEND
 	.byte	PATT
-	 .int	se_m_reflect_2_000
+	ptr_raw	se_m_reflect_2_000
 	.byte		VOL   , 60*se_m_reflect_mvl/mxv
 	.byte	W01
 	.byte		        20*se_m_reflect_mvl/mxv
@@ -251,7 +251,7 @@ se_m_reflect_2_000:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_reflect:
 	.byte	2	/* NumTrks*/
@@ -259,9 +259,9 @@ se_m_reflect:
 	.byte	se_m_reflect_pri	/* Priority*/
 	.byte	se_m_reflect_rev	/* Reverb.*/
 
-	.int	se_m_reflect_grp
+	ptr_word	se_m_reflect_grp
 
-	.int	se_m_reflect_1
-	.int	se_m_reflect_2
+	ptr_word	se_m_reflect_1
+	ptr_word	se_m_reflect_2
 
 	.end

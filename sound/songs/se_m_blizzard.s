@@ -84,11 +84,11 @@ se_m_blizzard_1_B1:
 	.byte		PAN   , c_v-11
 	.byte	W03
 	.byte	GOTO
-	 .int	se_m_blizzard_1_B1
+	ptr_raw	se_m_blizzard_1_B1
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_blizzard:
 	.byte	1	/* NumTrks*/
@@ -96,8 +96,8 @@ se_m_blizzard:
 	.byte	se_m_blizzard_pri	/* Priority*/
 	.byte	se_m_blizzard_rev	/* Reverb.*/
 
-	.int	se_m_blizzard_grp
+	ptr_word	se_m_blizzard_grp
 
-	.int	se_m_blizzard_1
+	ptr_word	se_m_blizzard_1
 
 	.end

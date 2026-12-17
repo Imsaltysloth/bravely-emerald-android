@@ -1,3 +1,4 @@
+	.include "asm/macros/ptr.inc"
 	.equ	W00,	0x80		/* WAIT*/
 	.equ	W01,	W00+1		/**/
 	.equ	W02,	W00+2		/**/

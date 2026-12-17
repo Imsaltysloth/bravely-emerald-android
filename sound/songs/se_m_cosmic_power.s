@@ -192,7 +192,7 @@ se_m_cosmic_power_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_cosmic_power:
 	.byte	2	/* NumTrks*/
@@ -200,9 +200,9 @@ se_m_cosmic_power:
 	.byte	se_m_cosmic_power_pri	/* Priority*/
 	.byte	se_m_cosmic_power_rev	/* Reverb.*/
 
-	.int	se_m_cosmic_power_grp
+	ptr_word	se_m_cosmic_power_grp
 
-	.int	se_m_cosmic_power_1
-	.int	se_m_cosmic_power_2
+	ptr_word	se_m_cosmic_power_1
+	ptr_word	se_m_cosmic_power_2
 
 	.end

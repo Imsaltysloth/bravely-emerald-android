@@ -90,7 +90,7 @@ se_m_thunder_wave_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_thunder_wave:
 	.byte	2	/* NumTrks*/
@@ -98,9 +98,9 @@ se_m_thunder_wave:
 	.byte	se_m_thunder_wave_pri	/* Priority*/
 	.byte	se_m_thunder_wave_rev	/* Reverb.*/
 
-	.int	se_m_thunder_wave_grp
+	ptr_word	se_m_thunder_wave_grp
 
-	.int	se_m_thunder_wave_1
-	.int	se_m_thunder_wave_2
+	ptr_word	se_m_thunder_wave_1
+	ptr_word	se_m_thunder_wave_2
 
 	.end

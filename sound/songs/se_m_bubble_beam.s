@@ -125,9 +125,9 @@ se_m_bubble_beam_1_001:
 	.byte		        c_v-7
 	.byte	W02
 	.byte	PATT
-	 .int	se_m_bubble_beam_1_000
+	ptr_raw	se_m_bubble_beam_1_000
 	.byte	PATT
-	 .int	se_m_bubble_beam_1_001
+	ptr_raw	se_m_bubble_beam_1_001
 	.byte		PAN   , c_v-6
 	.byte	W01
 	.byte		        c_v+0
@@ -158,7 +158,7 @@ se_m_bubble_beam_1_001:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_bubble_beam:
 	.byte	1	/* NumTrks*/
@@ -166,8 +166,8 @@ se_m_bubble_beam:
 	.byte	se_m_bubble_beam_pri	/* Priority*/
 	.byte	se_m_bubble_beam_rev	/* Reverb.*/
 
-	.int	se_m_bubble_beam_grp
+	ptr_word	se_m_bubble_beam_grp
 
-	.int	se_m_bubble_beam_1
+	ptr_word	se_m_bubble_beam_1
 
 	.end

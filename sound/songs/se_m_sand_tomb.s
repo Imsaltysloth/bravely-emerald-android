@@ -181,7 +181,7 @@ se_m_sand_tomb_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_sand_tomb:
 	.byte	2	/* NumTrks*/
@@ -189,9 +189,9 @@ se_m_sand_tomb:
 	.byte	se_m_sand_tomb_pri	/* Priority*/
 	.byte	se_m_sand_tomb_rev	/* Reverb.*/
 
-	.int	se_m_sand_tomb_grp
+	ptr_word	se_m_sand_tomb_grp
 
-	.int	se_m_sand_tomb_1
-	.int	se_m_sand_tomb_2
+	ptr_word	se_m_sand_tomb_1
+	ptr_word	se_m_sand_tomb_2
 
 	.end

@@ -1,5 +1,6 @@
 	.align 2
 
+	ptr_align
 gSongTable::
 	song mus_dummy, 0, 0
 	song se_use_item, 1, 1

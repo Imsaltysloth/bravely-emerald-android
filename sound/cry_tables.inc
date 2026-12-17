@@ -1,4 +1,5 @@
 	.align 2
+	ptr_align
 gCryTable::
 	cry Cry_Bulbasaur
 	cry Cry_Ivysaur

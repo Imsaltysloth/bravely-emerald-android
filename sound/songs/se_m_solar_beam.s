@@ -149,7 +149,7 @@ se_m_solar_beam_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_solar_beam:
 	.byte	1	/* NumTrks*/
@@ -157,8 +157,8 @@ se_m_solar_beam:
 	.byte	se_m_solar_beam_pri	/* Priority*/
 	.byte	se_m_solar_beam_rev	/* Reverb.*/
 
-	.int	se_m_solar_beam_grp
+	ptr_word	se_m_solar_beam_grp
 
-	.int	se_m_solar_beam_1
+	ptr_word	se_m_solar_beam_1
 
 	.end

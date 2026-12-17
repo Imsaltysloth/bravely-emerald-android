@@ -96,7 +96,7 @@ se_m_screech_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_screech:
 	.byte	2	/* NumTrks*/
@@ -104,9 +104,9 @@ se_m_screech:
 	.byte	se_m_screech_pri	/* Priority*/
 	.byte	se_m_screech_rev	/* Reverb.*/
 
-	.int	se_m_screech_grp
+	ptr_word	se_m_screech_grp
 
-	.int	se_m_screech_1
-	.int	se_m_screech_2
+	ptr_word	se_m_screech_1
+	ptr_word	se_m_screech_2
 
 	.end

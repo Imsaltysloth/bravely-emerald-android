@@ -114,7 +114,7 @@ se_m_lick_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_lick:
 	.byte	1	/* NumTrks*/
@@ -122,8 +122,8 @@ se_m_lick:
 	.byte	se_m_lick_pri	/* Priority*/
 	.byte	se_m_lick_rev	/* Reverb.*/
 
-	.int	se_m_lick_grp
+	ptr_word	se_m_lick_grp
 
-	.int	se_m_lick_1
+	ptr_word	se_m_lick_1
 
 	.end

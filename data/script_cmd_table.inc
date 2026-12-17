@@ -2,7 +2,7 @@
 	.set SCRIPT_CMD_TABLE_ENTRY_MACRO, 1
 	.macro script_cmd_table_entry constant:req value:req
 	.if ALLOCATE_SCRIPT_CMD_TABLE
-	.4byte \value
+	ptr_word \value
 	.else
 	enum \constant
 	.endif
@@ -13,6 +13,7 @@
 	enum_start
 	.if ALLOCATE_SCRIPT_CMD_TABLE
 	.align 2
+	ptr_align
 gScriptCmdTable::
 	.endif
 	script_cmd_table_entry SCR_OP_NOP                           ScrCmd_nop                            @ 0x00
@@ -245,5 +246,5 @@ gScriptCmdTable::
 
 	.if ALLOCATE_SCRIPT_CMD_TABLE
 gScriptCmdTableEnd::
-	.int ScrCmd_nop
+	ptr_word ScrCmd_nop
 	.endif

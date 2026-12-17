@@ -51,7 +51,7 @@ se_m_dig_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_dig:
 	.byte	1	/* NumTrks*/
@@ -59,8 +59,8 @@ se_m_dig:
 	.byte	se_m_dig_pri	/* Priority*/
 	.byte	se_m_dig_rev	/* Reverb.*/
 
-	.int	se_m_dig_grp
+	ptr_word	se_m_dig_grp
 
-	.int	se_m_dig_1
+	ptr_word	se_m_dig_1
 
 	.end

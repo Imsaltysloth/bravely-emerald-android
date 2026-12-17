@@ -68,7 +68,7 @@ se_m_strength_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_strength:
 	.byte	2	/* NumTrks*/
@@ -76,9 +76,9 @@ se_m_strength:
 	.byte	se_m_strength_pri	/* Priority*/
 	.byte	se_m_strength_rev	/* Reverb.*/
 
-	.int	se_m_strength_grp
+	ptr_word	se_m_strength_grp
 
-	.int	se_m_strength_1
-	.int	se_m_strength_2
+	ptr_word	se_m_strength_1
+	ptr_word	se_m_strength_2
 
 	.end

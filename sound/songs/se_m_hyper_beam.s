@@ -64,11 +64,11 @@ se_m_hyper_beam_2_000:
 	.byte	W04
 	.byte	PEND
 	.byte	PATT
-	 .int	se_m_hyper_beam_2_000
+	ptr_raw	se_m_hyper_beam_2_000
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_hyper_beam:
 	.byte	2	/* NumTrks*/
@@ -76,9 +76,9 @@ se_m_hyper_beam:
 	.byte	se_m_hyper_beam_pri	/* Priority*/
 	.byte	se_m_hyper_beam_rev	/* Reverb.*/
 
-	.int	se_m_hyper_beam_grp
+	ptr_word	se_m_hyper_beam_grp
 
-	.int	se_m_hyper_beam_1
-	.int	se_m_hyper_beam_2
+	ptr_word	se_m_hyper_beam_1
+	ptr_word	se_m_hyper_beam_2
 
 	.end

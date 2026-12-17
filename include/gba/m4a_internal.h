@@ -242,7 +242,11 @@ struct PokemonCrySong
     u8 part0; // 0x11
     u8 tuneValue; // 0x12
     u8 gotoCmd; // 0x13
+#ifdef PORT64
+    u8 gotoTarget[8]; // pointer-wide jump target inside the song's byte stream (unaligned on purpose)
+#else
     u32 gotoTarget; // 0x14
+#endif
     u8 part1; // 0x18
     u8 tuneValue2; // 0x19
     u8 cont[2]; // 0x1A

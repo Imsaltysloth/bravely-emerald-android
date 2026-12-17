@@ -62,7 +62,7 @@ se_m_swagger_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_swagger:
 	.byte	1	/* NumTrks*/
@@ -70,8 +70,8 @@ se_m_swagger:
 	.byte	se_m_swagger_pri	/* Priority*/
 	.byte	se_m_swagger_rev	/* Reverb.*/
 
-	.int	se_m_swagger_grp
+	ptr_word	se_m_swagger_grp
 
-	.int	se_m_swagger_1
+	ptr_word	se_m_swagger_1
 
 	.end

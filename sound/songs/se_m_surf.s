@@ -94,7 +94,7 @@ se_m_surf_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_surf:
 	.byte	1	/* NumTrks*/
@@ -102,8 +102,8 @@ se_m_surf:
 	.byte	se_m_surf_pri	/* Priority*/
 	.byte	se_m_surf_rev	/* Reverb.*/
 
-	.int	se_m_surf_grp
+	ptr_word	se_m_surf_grp
 
-	.int	se_m_surf_1
+	ptr_word	se_m_surf_1
 
 	.end

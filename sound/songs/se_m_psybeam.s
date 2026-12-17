@@ -128,7 +128,7 @@ se_m_psybeam_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_psybeam:
 	.byte	2	/* NumTrks*/
@@ -136,9 +136,9 @@ se_m_psybeam:
 	.byte	se_m_psybeam_pri	/* Priority*/
 	.byte	se_m_psybeam_rev	/* Reverb.*/
 
-	.int	se_m_psybeam_grp
+	ptr_word	se_m_psybeam_grp
 
-	.int	se_m_psybeam_1
-	.int	se_m_psybeam_2
+	ptr_word	se_m_psybeam_1
+	ptr_word	se_m_psybeam_2
 
 	.end

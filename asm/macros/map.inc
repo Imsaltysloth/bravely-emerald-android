@@ -72,7 +72,8 @@
 	.2byte \var
 	.2byte \varValue
 	.space 2  /* Padding*/
-	.4byte \script
+	ptr_word \script
+	ptr_struct_end
 	inc _num_traps
 	.endm
 
@@ -89,11 +90,15 @@
 	.byte \elevation
 	.byte \kind
 	.space 2  /* Padding*/
-	.if \kind != BG_EVENT_HIDDEN_ITEM
+	.if \kind == BG_EVENT_SECRET_BASE
 		.int \arg6
+		ptr_pad4
+	.elseif \kind != BG_EVENT_HIDDEN_ITEM
+		ptr_word \arg6
 	.else
 		.short \arg6
 		.short \arg7
+		ptr_pad4
 	.endif
 	inc _num_signs
 	.endm
@@ -116,7 +121,10 @@
 	/* Defines the table of event data for a map. Mirrors the struct layout of MapEvents in include/global.fieldmap.h*/
 	.macro map_events npcs:req, warps:req, traps:req, signs:req
 	.byte _num_npcs, _num_warps, _num_traps, _num_signs
-	.int \npcs, \warps, \traps, \signs
+	ptr_word \npcs
+	ptr_word \warps
+	ptr_word \traps
+	ptr_word \signs
 	reset_map_events
 	.endm
 

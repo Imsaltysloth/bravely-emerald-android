@@ -26,7 +26,7 @@ se_wall_hit_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_wall_hit:
 	.byte	1	/* NumTrks*/
@@ -34,8 +34,8 @@ se_wall_hit:
 	.byte	se_wall_hit_pri	/* Priority*/
 	.byte	se_wall_hit_rev	/* Reverb.*/
 
-	.int	se_wall_hit_grp
+	ptr_word	se_wall_hit_grp
 
-	.int	se_wall_hit_1
+	ptr_word	se_wall_hit_1
 
 	.end

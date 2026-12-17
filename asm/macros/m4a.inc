@@ -1,24 +1,26 @@
 	.macro song label:req, music_player:req, unknown:req
-	.int \label
+	ptr_word \label
 	.short \music_player
 	.short \unknown
+	ptr_struct_end
 	.endm
 
 	.macro music_player info_struct:req, track_struct:req, num_tracks:req, unknown:req
-	.int \info_struct
-	.int \track_struct
+	ptr_word \info_struct
+	ptr_word \track_struct
 	.byte \num_tracks
 	.space 1  /* Padding*/
 	.short \unknown
+	ptr_struct_end
 	.endm
 
 	.macro voice_group label:req, starting_note
-	.align 2
+	ptr_align
 	.ifb \starting_note
 		.global voicegroup_\label 
 		voicegroup_\label:
 	.else
-		.set voicegroup_\label, . - \starting_note * 0xC
+		.set voicegroup_\label, . - \starting_note * VOICE_SIZE
 	.endif
 	.endm
 

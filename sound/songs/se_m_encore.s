@@ -43,7 +43,7 @@ se_m_encore_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_encore:
 	.byte	1	/* NumTrks*/
@@ -51,8 +51,8 @@ se_m_encore:
 	.byte	se_m_encore_pri	/* Priority*/
 	.byte	se_m_encore_rev	/* Reverb.*/
 
-	.int	se_m_encore_grp
+	ptr_word	se_m_encore_grp
 
-	.int	se_m_encore_1
+	ptr_word	se_m_encore_1
 
 	.end

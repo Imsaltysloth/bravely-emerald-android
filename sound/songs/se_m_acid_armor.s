@@ -187,7 +187,7 @@ se_m_acid_armor_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_acid_armor:
 	.byte	1	/* NumTrks*/
@@ -195,8 +195,8 @@ se_m_acid_armor:
 	.byte	se_m_acid_armor_pri	/* Priority*/
 	.byte	se_m_acid_armor_rev	/* Reverb.*/
 
-	.int	se_m_acid_armor_grp
+	ptr_word	se_m_acid_armor_grp
 
-	.int	se_m_acid_armor_1
+	ptr_word	se_m_acid_armor_1
 
 	.end

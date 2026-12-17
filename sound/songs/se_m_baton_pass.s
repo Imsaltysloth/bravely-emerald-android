@@ -153,7 +153,7 @@ se_m_baton_pass_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_baton_pass:
 	.byte	2	/* NumTrks*/
@@ -161,9 +161,9 @@ se_m_baton_pass:
 	.byte	se_m_baton_pass_pri	/* Priority*/
 	.byte	se_m_baton_pass_rev	/* Reverb.*/
 
-	.int	se_m_baton_pass_grp
+	ptr_word	se_m_baton_pass_grp
 
-	.int	se_m_baton_pass_1
-	.int	se_m_baton_pass_2
+	ptr_word	se_m_baton_pass_1
+	ptr_word	se_m_baton_pass_2
 
 	.end

@@ -268,7 +268,11 @@ const struct PokemonCrySong gPokemonCrySongTemplate =
     .part0 = TUNE,
     .tuneValue = C_V,
     .gotoCmd = GOTO,
+#ifdef PORT64
+    .gotoTarget = {0},
+#else
     .gotoTarget = 0,
+#endif
     .part1 = TUNE,
     .tuneValue2 = C_V + 16,
     .cont = {VOICE, 0}, // part0 jumps here with gotoCmd

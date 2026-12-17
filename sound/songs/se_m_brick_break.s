@@ -84,7 +84,7 @@ se_m_brick_break_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_brick_break:
 	.byte	2	/* NumTrks*/
@@ -92,9 +92,9 @@ se_m_brick_break:
 	.byte	se_m_brick_break_pri	/* Priority*/
 	.byte	se_m_brick_break_rev	/* Reverb.*/
 
-	.int	se_m_brick_break_grp
+	ptr_word	se_m_brick_break_grp
 
-	.int	se_m_brick_break_1
-	.int	se_m_brick_break_2
+	ptr_word	se_m_brick_break_1
+	ptr_word	se_m_brick_break_2
 
 	.end

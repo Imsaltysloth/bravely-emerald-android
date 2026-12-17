@@ -109,7 +109,7 @@ se_m_waterfall_2_000:
 	.byte	W06
 	.byte	PEND
 	.byte	PATT
-	 .int	se_m_waterfall_2_000
+	ptr_raw	se_m_waterfall_2_000
 	.byte		N06   , Cn3 , v032
 	.byte	W06
 	.byte		        Gn2
@@ -121,7 +121,7 @@ se_m_waterfall_2_000:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_waterfall:
 	.byte	2	/* NumTrks*/
@@ -129,9 +129,9 @@ se_m_waterfall:
 	.byte	se_m_waterfall_pri	/* Priority*/
 	.byte	se_m_waterfall_rev	/* Reverb.*/
 
-	.int	se_m_waterfall_grp
+	ptr_word	se_m_waterfall_grp
 
-	.int	se_m_waterfall_1
-	.int	se_m_waterfall_2
+	ptr_word	se_m_waterfall_1
+	ptr_word	se_m_waterfall_2
 
 	.end

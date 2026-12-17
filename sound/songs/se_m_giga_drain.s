@@ -66,7 +66,7 @@ se_m_giga_drain_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_giga_drain:
 	.byte	1	/* NumTrks*/
@@ -74,8 +74,8 @@ se_m_giga_drain:
 	.byte	se_m_giga_drain_pri	/* Priority*/
 	.byte	se_m_giga_drain_rev	/* Reverb.*/
 
-	.int	se_m_giga_drain_grp
+	ptr_word	se_m_giga_drain_grp
 
-	.int	se_m_giga_drain_1
+	ptr_word	se_m_giga_drain_1
 
 	.end

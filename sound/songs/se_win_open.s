@@ -27,7 +27,7 @@ se_win_open_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_win_open:
 	.byte	1	/* NumTrks*/
@@ -35,8 +35,8 @@ se_win_open:
 	.byte	se_win_open_pri	/* Priority*/
 	.byte	se_win_open_rev	/* Reverb.*/
 
-	.int	se_win_open_grp
+	ptr_word	se_win_open_grp
 
-	.int	se_win_open_1
+	ptr_word	se_win_open_1
 
 	.end

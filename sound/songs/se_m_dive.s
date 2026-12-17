@@ -107,7 +107,7 @@ se_m_dive_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_dive:
 	.byte	2	/* NumTrks*/
@@ -115,9 +115,9 @@ se_m_dive:
 	.byte	se_m_dive_pri	/* Priority*/
 	.byte	se_m_dive_rev	/* Reverb.*/
 
-	.int	se_m_dive_grp
+	ptr_word	se_m_dive_grp
 
-	.int	se_m_dive_1
-	.int	se_m_dive_2
+	ptr_word	se_m_dive_1
+	ptr_word	se_m_dive_2
 
 	.end

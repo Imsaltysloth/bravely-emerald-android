@@ -56,7 +56,7 @@ se_m_double_team_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_double_team:
 	.byte	1	/* NumTrks*/
@@ -64,8 +64,8 @@ se_m_double_team:
 	.byte	se_m_double_team_pri	/* Priority*/
 	.byte	se_m_double_team_rev	/* Reverb.*/
 
-	.int	se_m_double_team_grp
+	ptr_word	se_m_double_team_grp
 
-	.int	se_m_double_team_1
+	ptr_word	se_m_double_team_1
 
 	.end

@@ -11,7 +11,16 @@
 #define DBGPRINTF(...)
 #endif
 
-#include "config.h" // we need to define config before gba headers as print stuff needs the functions nulled before defines.
+#include "config.h"
+
+// Pointers kept in 4-byte fields (save file, ROM-style data): see docs/PORT64.md.
+#ifdef PORT64
+#define PTR32_GET(field)      ((const u8 *)(__UINTPTR_TYPE__)(field))
+#define PTR32_SET(field, p)   ((field) = (u32)(__UINTPTR_TYPE__)(p))
+#else
+#define PTR32_GET(field)      (field)
+#define PTR32_SET(field, p)   ((field) = (p))
+#endif // we need to define config before gba headers as print stuff needs the functions nulled before defines.
 #include "gba/gba.h"
 #include "constants/global.h"
 #include "constants/flags.h"

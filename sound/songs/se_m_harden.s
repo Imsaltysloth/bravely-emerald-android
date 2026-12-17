@@ -58,7 +58,7 @@ se_m_harden_2:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_harden:
 	.byte	2	/* NumTrks*/
@@ -66,9 +66,9 @@ se_m_harden:
 	.byte	se_m_harden_pri	/* Priority*/
 	.byte	se_m_harden_rev	/* Reverb.*/
 
-	.int	se_m_harden_grp
+	ptr_word	se_m_harden_grp
 
-	.int	se_m_harden_1
-	.int	se_m_harden_2
+	ptr_word	se_m_harden_1
+	ptr_word	se_m_harden_2
 
 	.end

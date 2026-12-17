@@ -52,7 +52,7 @@ se_m_flatter_1:
 	.byte	FINE
 
 /*******************************************************@*/
-	.align	2
+	ptr_align
 
 se_m_flatter:
 	.byte	1	/* NumTrks*/
@@ -60,8 +60,8 @@ se_m_flatter:
 	.byte	se_m_flatter_pri	/* Priority*/
 	.byte	se_m_flatter_rev	/* Reverb.*/
 
-	.int	se_m_flatter_grp
+	ptr_word	se_m_flatter_grp
 
-	.int	se_m_flatter_1
+	ptr_word	se_m_flatter_1
 
 	.end

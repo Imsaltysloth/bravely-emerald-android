@@ -1737,7 +1737,14 @@ start_song:
     gPokemonCrySongs[i].tone = tone;
     gPokemonCrySongs[i].part[0] = &gPokemonCrySongs[i].part0;
     gPokemonCrySongs[i].part[1] = &gPokemonCrySongs[i].part1;
+#ifdef PORT64
+    {
+        u8 *target = (u8 *)&gPokemonCrySongs[i].cont;
+        memcpy(gPokemonCrySongs[i].gotoTarget, &target, sizeof(target));
+    }
+#else
     gPokemonCrySongs[i].gotoTarget = (u32)&gPokemonCrySongs[i].cont;
+#endif
 
     mplayInfo->ident = ID_NUMBER;
 
