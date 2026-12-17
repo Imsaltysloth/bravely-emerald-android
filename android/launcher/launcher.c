@@ -20,18 +20,18 @@
 
 static void *sHandle;
 
-// Finds a free 256 MB range below 4 GB: ask the kernel for each candidate address in turn and keep
+// Finds a free 256 MB range below 2 GB (the game packs pointers into signed 16/32-bit values, so bit 31 must stay clear): ask the kernel for each candidate address in turn and keep
 // the first one it really gives us.
 static void *ReserveLow(size_t size)
 {
     uintptr_t addr;
 
-    for (addr = 0x80000000u; addr >= 0x10000000u; addr -= 0x04000000u)
+    for (addr = 0x60000000u; addr >= 0x08000000u; addr -= 0x04000000u)
     {
         void *p = mmap((void *)addr, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
         if (p == MAP_FAILED)
             continue;
-        if ((uintptr_t)p == addr && (uintptr_t)p + size <= 0x100000000ull)
+        if ((uintptr_t)p == addr && (uintptr_t)p + size <= 0x80000000ull)
             return p;
         munmap(p, size);
     }
@@ -76,9 +76,9 @@ JNIEXPORT jstring JNICALL Java_org_bravely_emerald_MainActivity_nativeLoadGame(J
         void *sym = dlsym(sHandle, "SDL_main");
         where = (uintptr_t)sym;
         LOGI("libmain.so loaded in the reserved range %p-%p, SDL_main at %p", region, (char *)region + size, sym);
-        if (sym == NULL || where >= 0x100000000ull)
+        if (sym == NULL || where >= 0x80000000ull)
         {
-            snprintf(msg, sizeof(msg), "libmain.so is not in the low 4 GB (SDL_main at %p)", sym);
+            snprintf(msg, sizeof(msg), "libmain.so is not in the low 2 GB (SDL_main at %p)", sym);
             LOGE("%s", msg);
             (*env)->ReleaseStringUTFChars(env, jpath, path);
             return (*env)->NewStringUTF(env, msg);
