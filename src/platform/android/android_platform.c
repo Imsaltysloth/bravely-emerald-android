@@ -7,7 +7,13 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_system.h>
 #include <android/log.h>
+#include <stdarg.h>
+#include <ucontext.h>
 #include <pthread.h>
+#include <signal.h>
+#include <dlfcn.h>
+#include <unwind.h>
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -15,6 +21,98 @@
 #include <unistd.h>
 
 #define TAG "BravelyEmerald"
+
+
+// ---- crash report -> userdata/crash.log and logcat ----------------------------------------------------
+// Addresses are printed as module+offset so they can be looked up in the unstripped libmain.so.
+struct BtState { char *out; size_t len; size_t cap; int n; };
+
+static void BtAdd(struct BtState *st, const char *fmt, ...)
+{
+    va_list ap;
+    int w;
+
+    if (st->len >= st->cap) return;
+    va_start(ap, fmt);
+    w = vsnprintf(st->out + st->len, st->cap - st->len, fmt, ap);
+    va_end(ap);
+    if (w > 0) st->len += (size_t)w;
+}
+
+static void BtLine(struct BtState *st, const char *tag, uintptr_t pc)
+{
+    Dl_info di;
+
+    if (dladdr((void *)pc, &di) && di.dli_fname != NULL)
+        BtAdd(st, "  %s %s+0x%lx (%s)\n", tag, di.dli_fname, (unsigned long)(pc - (uintptr_t)di.dli_fbase),
+              di.dli_sname ? di.dli_sname : "?");
+    else
+        BtAdd(st, "  %s 0x%lx\n", tag, (unsigned long)pc);
+}
+
+static _Unwind_Reason_Code BtStep(struct _Unwind_Context *ctx, void *arg)
+{
+    struct BtState *st = arg;
+    uintptr_t pc = _Unwind_GetIP(ctx);
+
+    if (pc != 0 && st->n < 40)
+    {
+        BtLine(st, "bt", pc);
+        st->n++;
+    }
+    return st->n >= 40 ? _URC_END_OF_STACK : _URC_NO_REASON;
+}
+
+static void CrashHandler(int sig, siginfo_t *info, void *uc_)
+{
+    static char report[8192];
+    struct BtState st = { report, 0, sizeof(report), 0 };
+    ucontext_t *uc = uc_;
+    int fd;
+
+    BtAdd(&st, "CRASH signal %d code %d fault addr %p\n", sig, info->si_code, info->si_addr);
+#ifdef __aarch64__
+    BtLine(&st, "pc", (uintptr_t)uc->uc_mcontext.pc);
+    BtLine(&st, "lr", (uintptr_t)uc->uc_mcontext.regs[30]);
+    BtAdd(&st, "  sp 0x%lx\n", (unsigned long)uc->uc_mcontext.sp);
+#endif
+    _Unwind_Backtrace(BtStep, &st);
+    fd = open("userdata/crash.log", O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (fd >= 0)
+    {
+        ssize_t r = write(fd, report, st.len);
+        (void)r;
+        close(fd);
+    }
+    __android_log_write(ANDROID_LOG_FATAL, TAG, report);
+    signal(sig, SIG_DFL); // let Android write its normal tombstone as well
+    raise(sig);
+}
+
+static void InstallCrashHandler(void)
+{
+    struct sigaction sa;
+    static const int sigs[] = { SIGSEGV, SIGBUS, SIGABRT, SIGFPE, SIGILL };
+    unsigned i;
+
+    memset(&sa, 0, sizeof(sa));
+    sa.sa_sigaction = CrashHandler;
+    sa.sa_flags = SA_SIGINFO | SA_ONSTACK;
+    sigemptyset(&sa.sa_mask);
+    for (i = 0; i < sizeof(sigs) / sizeof(sigs[0]); i++)
+        sigaction(sigs[i], &sa, NULL);
+}
+
+static void InstallAltStack(void)
+{
+    stack_t ss;
+
+    ss.ss_sp = malloc(65536);
+    ss.ss_size = 65536;
+    ss.ss_flags = 0;
+    if (ss.ss_sp != NULL)
+        sigaltstack(&ss, NULL);
+}
 
 static int sLogPipe[2];
 
@@ -128,6 +226,8 @@ int AndroidPlatform_Init(void)
     SDL_RWops *index;
 
     RedirectStdioToLogcat();
+    InstallCrashHandler();
+    InstallAltStack();
     if (base == NULL)
         base = SDL_AndroidGetInternalStoragePath();
     if (base == NULL)
@@ -222,6 +322,7 @@ static void *GameMainThread(void *p)
 {
     struct GameMainArgs *a = p;
 
+    InstallAltStack();
     a->result = GameMain(a->argc, a->argv);
     return NULL;
 }

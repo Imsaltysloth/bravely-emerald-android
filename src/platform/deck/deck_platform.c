@@ -40,7 +40,11 @@ void VitaPlatform_Log(const char *const fmt, ...)
         {
             return;
         }
+        #ifdef PLATFORM_ANDROID
+        setvbuf(sLogFile, sLogBuffer, _IOLBF, sizeof(sLogBuffer)); // keep the lines before a crash
+#else
         setvbuf(sLogFile, sLogBuffer, _IOFBF, sizeof(sLogBuffer));
+#endif
     }
 
     va_list args;
