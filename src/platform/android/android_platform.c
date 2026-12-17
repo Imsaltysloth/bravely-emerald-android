@@ -219,6 +219,36 @@ static int CopyAsset(const char *rel, const char *base, int force)
 }
 
 // Called first thing in main().
+
+// SDL's AAudio driver (the default on Android) writes with a 1 ms timeout and returns at once, so its audio
+// thread spins at 100% of a core. The OpenSL ES driver waits for the device. performance.txt can override it:
+// "audio=aaudio" or "audio=android" (or "audio=openslES", the default).
+static void ChooseAudioDriver(const char *base)
+{
+    char path[1100], line[128], driver[32] = "openslES";
+    FILE *f;
+
+    snprintf(path, sizeof(path), "%s/performance.txt", base);
+    f = fopen(path, "r");
+    if (f != NULL)
+    {
+        while (fgets(line, sizeof(line), f) != NULL)
+        {
+            char val[32];
+
+            if (sscanf(line, "audio=%31s", val) == 1)
+            {
+                if (strcmp(val, "aaudio") == 0) snprintf(driver, sizeof(driver), "AAudio");
+                else if (strcmp(val, "android") == 0) snprintf(driver, sizeof(driver), "android");
+                else if (strcmp(val, "opensles") == 0 || strcmp(val, "openslES") == 0) snprintf(driver, sizeof(driver), "openslES");
+            }
+        }
+        fclose(f);
+    }
+    SDL_SetHint(SDL_HINT_AUDIODRIVER, driver);
+    fprintf(stderr, "android: audio driver %s\n", driver);
+}
+
 int AndroidPlatform_Init(void)
 {
     const char *base = SDL_AndroidGetExternalStoragePath();
@@ -230,6 +260,8 @@ int AndroidPlatform_Init(void)
     InstallAltStack();
     if (base == NULL)
         base = SDL_AndroidGetInternalStoragePath();
+    if (base != NULL)
+        ChooseAudioDriver(base);
     if (base == NULL)
     {
         fprintf(stderr, "android: no storage folder\n");
