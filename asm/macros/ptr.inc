@@ -52,4 +52,20 @@
 	.endif
 	.endm
 
+	/* A 4-byte word in a script stream that holds an address (or any 32-bit constant). */
+	/* PORT64: the word is written at startup from the ptr32tab table (src/platform/port64_patch.c), */
+	/* because the linker cannot put a 32-bit absolute address into a shared library. */
+	.macro ptr32 value:req
+	.ifdef PORT64
+9998:	.4byte 0
+	.pushsection ptr32tab,"aw"
+	.balign 8
+	.quad 9998b
+	.quad \value
+	.popsection
+	.else
+	.4byte \value
+	.endif
+	.endm
+
 	.endif

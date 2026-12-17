@@ -9,14 +9,14 @@
 	/* Defines a map script. 'type' is any MAP_SCRIPT_* constant (see include/constants/map_scripts.h)*/
 	.macro map_script type:req, script:req
 	.byte \type
-	.int \script
+	ptr32 \script
 	.endm
 
 	/* Defines an entry in a map script table (for either ON_WARP_INTO_MAP_TABLE or ON_FRAME_TABLE)*/
 	.macro map_script_2 var:req, compare:req, script:req
 	.short \var
 	.short \compare
-	.int \script
+	ptr32 \script
 	.endm
 
 	/* Defines an object event template for map data, to be used by a normal object. Mirrors the struct layout of ObjectEventTemplate in include/global.fieldmap.h*/
@@ -32,7 +32,7 @@
 	.space 1  /* Padding*/
 	.short \trainer_type
 	.short \sight_radius_tree_etc
-	.int \script
+	ptr32 \script
 	.short \event_flag
 	.space 2  /* Padding*/
 	inc _num_npcs

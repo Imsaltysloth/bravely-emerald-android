@@ -593,8 +593,19 @@ static inline void TickMenuAudioAndVBlank(uint64_t menuIterationStart)
 }
 
 
+#ifdef PORT64
+extern int Port64_PatchScriptWords(void);
+#endif
+
 int main(int argc, char **argv)
 {
+#ifdef PORT64
+    if (Port64_PatchScriptWords() != 0)
+    {
+        fprintf(stderr, "port64: the game image is not in the low 4 GB; cannot continue\n");
+        return 1;
+    }
+#endif
 #ifdef PLATFORM_WINDOWS
     // SDL_MAIN_HANDLED: no SDL_main shim, so tell SDL the entry point is ours; the game's files
     // (app0/, userdata/) sit next to the exe whatever the working directory of the launch was.
