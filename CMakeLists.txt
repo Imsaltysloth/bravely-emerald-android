@@ -11,6 +11,8 @@ cmake_minimum_required(VERSION 3.16)
 # build (VitaSDK, VPK) is gone from this fork; the Vita code lineage stays, see docs/VITA.md.
 set(DECK ON)
 option(LINUX64 "Build for 64-bit Linux (first step of the 64-bit / Android port, see docs/PORT64.md)" OFF)
+option(ANDROID_PORT "Build libmain.so for Android arm64 with the NDK (android/build.sh, docs/ANDROID.md)" OFF)
+set(ANDROID_EXT "/home/claude/ext" CACHE PATH "Folder holding sdl-install (SDL2) and gl4es built for Android (android/build.sh)")
 option(WINDOWS "Build for Windows (32-bit MinGW, see docs/WINDOWS_BUILD.md): the Deck build on desktop OpenGL" OFF)
 # With WINDOWS every PLATFORM_DECK code path (post chain, shaders, UI polish) is kept; the pieces
 # that differ on Windows are marked PLATFORM_WINDOWS / _WIN32 in the sources.
@@ -20,6 +22,10 @@ if(DECK)
     if(WINDOWS)
         # i686-w64-mingw32 is 32-bit already; the compiler comes from the MSYS2 /mingw32 folder.
         project(pokeemerald_win C)
+    elseif(ANDROID_PORT)
+        # arm64 Android: a shared library (libmain.so) that android/launcher loads into a reserved
+        # low address range, so the script words patched by port64_patch.c fit in 32 bits.
+        project(pokeemerald_android C)
     elseif(LINUX64)
         # 64-bit x86 Linux: pointers are 8 bytes. A non-PIE link keeps code and data in the low 4 GB,
         # which lets 4-byte pointers inside script bytecode (.int symbol) keep working while the
@@ -55,6 +61,13 @@ if(DECK)
         find_program(VITA_AS      as      HINTS "${WIN_TOOLS_HINT}" NO_DEFAULT_PATH REQUIRED)
         find_program(VITA_LD      ld      HINTS "${WIN_TOOLS_HINT}" NO_DEFAULT_PATH REQUIRED)
         find_program(VITA_OBJCOPY objcopy HINTS "${WIN_TOOLS_HINT}" NO_DEFAULT_PATH REQUIRED)
+    elseif(ANDROID_PORT)
+        get_filename_component(NDK_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
+        set(DECK_DEPS32 "${ANDROID_EXT}/sdl-install" CACHE PATH "SDL2 built for Android")
+        find_program(VITA_CPP cpp REQUIRED)
+        set(VITA_AS "${CMAKE_C_COMPILER}")
+        find_program(VITA_LD      ld.lld       HINTS "${NDK_BIN}" NO_DEFAULT_PATH REQUIRED)
+        find_program(VITA_OBJCOPY llvm-objcopy HINTS "${NDK_BIN}" NO_DEFAULT_PATH REQUIRED)
     else()
         if(LINUX64)
             set(DECK_DEPS32 "/usr" CACHE PATH "Prefix of the SDL2/SDL2_image build (64-bit: the system packages)")
@@ -73,6 +86,7 @@ set(DECK_AS "${VITA_AS}")
 set(DECK_LD "${VITA_LD}")
 set(DECK_OBJCOPY "${VITA_OBJCOPY}")
 
+set(PORT_ASM_HEADER "")
 set(GAME_DEFINES -DNONMATCHING -DPORTABLE -DPLATFORM_SDL2 -DPLATFORM_VITA -DRENDERER_FAST_DRAW -DVOXEL_SUPPORTED -DMODERN=1 -DUBFIX)
 option(VITA_LOGGING "Write VITA_LOG output to ux0:data/POKEVITA/debug.log" OFF)
 if(VITA_LOGGING)
@@ -95,7 +109,13 @@ if(DECK)
     if(DECK_LOGGING AND NOT VITA_LOGGING)
         list(APPEND GAME_DEFINES -DVITA_LOGGING)
     endif()
-    if(LINUX64)
+    if(ANDROID_PORT)
+        list(APPEND GAME_DEFINES -DPORT64 -DPLATFORM_ANDROID)
+        # LLVM's assembler has no --defsym: the .set line below stands in for it
+        set(ASM_ARCH "--target=aarch64-linux-android29 -c -x assembler -Wno-unused-command-line-argument")
+        set(PORT_ASM_HEADER ".set PORT64, 1")
+        set(ASM_WORD ".long")
+    elseif(LINUX64)
         list(APPEND GAME_DEFINES -DPORT64)
         set(ASM_ARCH "--64 --defsym PORT64=1")
         set(ASM_WORD ".long")   # TODO(port64): pointer fields need 8 bytes, see docs/PORT64.md
@@ -108,6 +128,8 @@ if(DECK)
         # unless WINDOWS_CONSOLE is ON.
         list(APPEND GAME_DEFINES -DPLATFORM_WINDOWS -DSDL_MAIN_HANDLED)
         set(LD_EMULATION -m i386pe)
+    elseif(ANDROID_PORT)
+        set(LD_EMULATION -m aarch64linux)
     elseif(LINUX64)
         set(LD_EMULATION -m elf_x86_64)
     else()
@@ -173,6 +195,8 @@ foreach(SOURCE IN LISTS GAME_C)
         # the cpp step also sees platform files that include SDL and the vitaGL/psp2 compat headers
         if(WINDOWS)
             set(EXTRA_PREPROC_FLAGS "-msse2 -include stddef.h -I'${ROOT}/src/platform/deck/compat/win' -I'${DECK_DEPS32}/include' -I'${ROOT}/src/platform/deck/compat' -I'${ROOT}/src/platform/vita'")
+        elseif(ANDROID_PORT)
+            set(EXTRA_PREPROC_FLAGS "--target=aarch64-linux-android29 -include stddef.h -DGL_GLEXT_PROTOTYPES -w -I'${DECK_DEPS32}/include/SDL2' -I'${DECK_DEPS32}/include' -I'${ANDROID_EXT}/gl4es/include' -I'${ROOT}/android/compat' -I'${ROOT}/src/platform/deck/compat' -I'${ROOT}/src/platform/vita'")
         elseif(LINUX64)
             set(EXTRA_PREPROC_FLAGS "-march=znver2 -msse2 -include stddef.h -DGL_GLEXT_PROTOTYPES -DPORT64 -I'${DECK_DEPS32}/include' -I'${ROOT}/src/platform/deck/compat' -I'${ROOT}/src/platform/vita'")
         else()
@@ -220,7 +244,7 @@ foreach(SOURCE IN LISTS DATA_ASM SONG_ASM)
         add_custom_command(
             OUTPUT "${OUTPUT}"
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
-            COMMAND /bin/sh -c "cd '${ROOT}' && sed -e 's/\\.4byte/${ASM_WORD}/g;s/\\.2byte/\\.short/g' '${RELATIVE_SOURCE}' > '${OUTPUT}.s' && '${VITA_AS}' ${ASM_ARCH} -I sound -o '${OUTPUT}' '${OUTPUT}.s'"
+            COMMAND /bin/sh -c "cd '${ROOT}' && { printf '${PORT_ASM_HEADER}\\n'; sed -e 's/\\.4byte/${ASM_WORD}/g;s/\\.2byte/\\.short/g' '${RELATIVE_SOURCE}'; } > '${OUTPUT}.s' && '${VITA_AS}' ${ASM_ARCH} -I sound -o '${OUTPUT}' '${OUTPUT}.s'"
             DEPENDS "${SOURCE}"
             VERBATIM)
     else()
@@ -229,7 +253,7 @@ foreach(SOURCE IN LISTS DATA_ASM SONG_ASM)
             COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_DIR}"
             # special_ids.inc is found through -I: an absolute path written inside the .s
             # would not be translated for a native assembler under MSYS2.
-            COMMAND /bin/sh -c "cd '${ROOT}' && { printf '.include \"special_ids.inc\"\\n'; '${PREPROC}' '${RELATIVE_SOURCE}' charmap.txt | '${VITA_CPP}' -I include -DMODERN=1 -DPORTABLE -DUBFIX | '${PREPROC}' -ie '${RELATIVE_SOURCE}' charmap.txt; } > '${OUTPUT}.s' && '${VITA_AS}' ${ASM_ARCH} -I . -I sound -I '${CMAKE_BINARY_DIR}/generated' -o '${OUTPUT}' '${OUTPUT}.s'"
+            COMMAND /bin/sh -c "cd '${ROOT}' && { printf '${PORT_ASM_HEADER}\\n.include \"special_ids.inc\"\\n'; '${PREPROC}' '${RELATIVE_SOURCE}' charmap.txt | '${VITA_CPP}' -I include -DMODERN=1 -DPORTABLE -DUBFIX | '${PREPROC}' -ie '${RELATIVE_SOURCE}' charmap.txt; } > '${OUTPUT}.s' && '${VITA_AS}' ${ASM_ARCH} -I . -I sound -I '${CMAKE_BINARY_DIR}/generated' -o '${OUTPUT}' '${OUTPUT}.s'"
             DEPENDS "${SOURCE}" "${PREPROC}" "${ROOT}/charmap.txt" "${SPECIAL_IDS}"
             VERBATIM)
     endif()
@@ -268,7 +292,7 @@ set_source_files_properties("${GAME_DATA_OBJECT}" PROPERTIES GENERATED TRUE EXTE
 # restarts the game (src/platform/vita/vita_reset.c). The platform side (SDL, the parallel
 # renderer with its threads, widescreen, the port menu) stays outside, as does game_data.o: ROM
 # data, read only.
-set(PLATFORM_SIDE_REGEX "/src/platform/(sdl2|widescreen|gba_fast_draw|gba_fast_draw_b|gba_fast_draw_c)\\.c$|/src/platform/(vita|voxel|ui|deck)/")
+set(PLATFORM_SIDE_REGEX "/src/platform/(sdl2|widescreen|gba_fast_draw|gba_fast_draw_b|gba_fast_draw_c)\\.c$|/src/platform/(vita|voxel|ui|deck|android)/")
 set(GAME_SIDE_C)
 set(PLATFORM_SIDE_C)
 foreach(OUTPUT IN LISTS GENERATED_C)
@@ -285,6 +309,10 @@ if(WINDOWS)
     # Any PC of the last 20 years: SSE2 baseline, no Zen 2 instructions.
     set(VITA_CPU_TUNING_OPTIONS -msse2 -mtune=generic)
     set(OPT_LEVEL -O3)
+elseif(ANDROID_PORT)
+    # Snapdragon 8 Elite (Oryon, ARMv8.7): plain armv8-a code with NEON, nothing CPU specific.
+    set(VITA_CPU_TUNING_OPTIONS -fPIC -fvisibility=default)
+    set(OPT_LEVEL -O2)
 elseif(DECK)
     # Deck CPU is Zen 2. SSE2 is the baseline for the PPU conversion (Task 6).
     set(VITA_CPU_TUNING_OPTIONS -march=znver2 -mtune=znver2 -msse2)
@@ -310,6 +338,13 @@ set(GAME_COMPILE_OPTIONS
     -Wno-error=incompatible-pointer-types
     -Wno-error=int-conversion
     -Wno-error=implicit-int)
+if(ANDROID_PORT)
+    # clang (NDK) is stricter than the GCC the decomp was written for
+    # the game side's .data/.bss are renamed gamedata/gamebss below, which needs them in plain sections
+    list(APPEND GAME_COMPILE_OPTIONS -fno-data-sections -fno-function-sections -w -Wno-error=incompatible-function-pointer-types
+         -Wno-error=implicit-function-declaration -Wno-error=int-to-pointer-cast
+         -Wno-error=pointer-to-int-cast -Wno-error=return-type -Wno-error=deprecated-non-prototype)
+endif()
 
 # The port's own code (src/platform) builds with the warnings on.
 set(PLATFORM_COMPILE_OPTIONS
@@ -328,13 +363,18 @@ target_compile_options(game_side PRIVATE ${GAME_COMPILE_OPTIONS})
 # ld -r -d gives common symbols (-fcommon) their space in .bss. The object list goes through a
 # response file with paths relative to the build folder (see game_data.o above).
 set(GAME_COMBINED_OBJECT "${CMAKE_BINARY_DIR}/game_combined.o")
+set(GAME_COMBINED_OBJCOPY_EXTRA "")
+if(ANDROID_PORT)
+    # -fPIC puts initialised data that holds pointers in .data.rel*, which belongs to the game state too
+    set(GAME_COMBINED_OBJCOPY_EXTRA --rename-section .data.rel.local=gamedata --rename-section .data.rel=gamedata)
+endif()
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/game_side.abs.rsp"
      CONTENT "$<JOIN:$<TARGET_OBJECTS:game_side>,\n>\n")
 add_custom_command(
     OUTPUT "${GAME_COMBINED_OBJECT}"
     COMMAND /bin/sh -c "sed -e 's|^${CMAKE_BINARY_DIR}/||' game_side.abs.rsp > game_side.rsp"
     COMMAND "${VITA_LD}" ${LD_EMULATION} -r -d -o game_combined.o.tmp @game_side.rsp
-    COMMAND "${VITA_OBJCOPY}" --rename-section .data=gamedata --rename-section .bss=gamebss game_combined.o.tmp game_combined.o
+    COMMAND "${VITA_OBJCOPY}" --rename-section .data=gamedata --rename-section .bss=gamebss ${GAME_COMBINED_OBJCOPY_EXTRA} game_combined.o.tmp game_combined.o
     DEPENDS game_side $<TARGET_OBJECTS:game_side> "${CMAKE_BINARY_DIR}/game_side.abs.rsp"
     WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
     COMMENT "Linking the game side (game_combined.o)"
@@ -342,10 +382,25 @@ add_custom_command(
 set_source_files_properties("${GAME_COMBINED_OBJECT}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
 
 # --- Executable ---
-add_executable(pokeemerald ${PLATFORM_SIDE_C} "${GAME_COMBINED_OBJECT}" "${GAME_DATA_OBJECT}")
+if(ANDROID_PORT)
+    add_library(pokeemerald SHARED ${PLATFORM_SIDE_C} "${GAME_COMBINED_OBJECT}" "${GAME_DATA_OBJECT}")
+    set_target_properties(pokeemerald PROPERTIES OUTPUT_NAME main)
+else()
+    add_executable(pokeemerald ${PLATFORM_SIDE_C} "${GAME_COMBINED_OBJECT}" "${GAME_DATA_OBJECT}")
+endif()
 target_include_directories(pokeemerald PRIVATE "${ROOT}" "${ROOT}/sound")
 target_compile_options(pokeemerald PRIVATE ${PLATFORM_COMPILE_OPTIONS})
-if(WINDOWS)
+if(ANDROID_PORT)
+    # Loads libmain.so below 4 GB (android/launcher/launcher.c)
+    add_library(launcher SHARED "${ROOT}/android/launcher/launcher.c")
+    target_link_libraries(launcher PRIVATE log dl)
+    target_include_directories(pokeemerald PRIVATE "${ROOT}/android/compat" "${ROOT}/src/platform/deck/compat" "${ROOT}/src/platform/vita"
+        "${DECK_DEPS32}/include/SDL2" "${DECK_DEPS32}/include" "${ANDROID_EXT}/gl4es/include")
+    target_link_libraries(pokeemerald PRIVATE
+        "${ANDROID_EXT}/gl4es/lib/libGL.a" "${DECK_DEPS32}/lib/libSDL2.so"
+        GLESv2 EGL android log m dl)
+    target_link_options(pokeemerald PRIVATE -Wl,--wrap=fopen -Wl,-z,nostart-stop-gc -Wl,-z,max-page-size=16384 -Wl,--no-undefined)
+elseif(WINDOWS)
     option(WINDOWS_CONSOLE "Windows: keep a console window next to the game (stdout / stderr visible)" OFF)
     # tools/windows/build_deps.sh puts the static SDL2 and SDL2_image under DECK_DEPS32. The system
     # libraries are the ones SDL2.pc lists for a static link; SDL2main is not used (SDL_MAIN_HANDLED).
@@ -371,7 +426,7 @@ elseif(DECK)
     target_link_options(pokeemerald PRIVATE -Wl,--wrap=fopen)
 endif()
 
-if(DECK)
+if(DECK AND NOT ANDROID_PORT)
     # Platform-side sources: Vita-SDK files are swapped for the Deck versions by the source filter above.
     set(DECK_DIST "${CMAKE_BINARY_DIR}/dist")
     if(WINDOWS)

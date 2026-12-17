@@ -596,9 +596,16 @@ static inline void TickMenuAudioAndVBlank(uint64_t menuIterationStart)
 #ifdef PORT64
 extern int Port64_PatchScriptWords(void);
 #endif
+#ifdef PLATFORM_ANDROID
+extern int AndroidPlatform_Init(void);
+#endif
 
 int main(int argc, char **argv)
 {
+#ifdef PLATFORM_ANDROID
+    if (!AndroidPlatform_Init())
+        return 1;
+#endif
 #ifdef PORT64
     if (Port64_PatchScriptWords() != 0)
     {
