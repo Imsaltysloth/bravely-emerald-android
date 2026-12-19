@@ -120,6 +120,7 @@ typedef enum
     FAST_EXTRA_VOXEL_SPRLIGHT,  // Deck sun lit characters (side and rim light), key voxel_sprlight
     FAST_EXTRA_VOXEL_FLYSHADOW,  // Deck shadows of flying Pokemon crossing the ground, key voxel_flyshadow
 #endif
+    FAST_EXTRA_FF_MUSIC,       // 0 = music stays at normal speed during fast forward, 1 = follows game speed
     FAST_EXTRA_COUNT
 } FastExtraId;
 

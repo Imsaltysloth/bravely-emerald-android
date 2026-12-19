@@ -29,6 +29,11 @@
 #include "platform.h"
 #include "constants/rgb.h"
 
+#ifdef PORTABLE
+extern int Platform_SoundTickThisFrame(void);
+static int sSoundTickThisFrame = 1;
+#endif
+
 static void VBlankIntr(void);
 static void HBlankIntr(void);
 static void VCountIntr(void);
@@ -379,7 +384,13 @@ static void VBlankIntr(void)
 
     gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
 
+#ifdef PORTABLE
+    if (sSoundTickThisFrame)
+        m4aSoundMain();
+    sSoundTickThisFrame = 1; // reset; the VCount interrupt decides again next frame
+#else
     m4aSoundMain();
+#endif
     TryReceiveLinkBattleData();
 
     if (!gMain.inBattle || !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED)))
@@ -410,7 +421,13 @@ static void VCountIntr(void)
     if (gMain.vcountCallback)
         gMain.vcountCallback();
 
+#ifdef PORTABLE
+    sSoundTickThisFrame = Platform_SoundTickThisFrame();
+    if (sSoundTickThisFrame)
+        m4aSoundVSync();
+#else
     m4aSoundVSync();
+#endif
     INTR_CHECK |= INTR_FLAG_VCOUNT;
     gMain.intrCheck |= INTR_FLAG_VCOUNT;
 }

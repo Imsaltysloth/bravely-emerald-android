@@ -1158,6 +1158,60 @@ void Platform_ReadFlash(u16 sectorNum, u32 offset, u8 *dest, u32 size)
     fclose(savefile);
 }
 
+
+// Fast forward and the music: the sound engine (m4aSoundVSync/m4aSoundMain) advances one step per game frame, so
+// running the game N times faster makes the music N times faster. With "FF MUSIC SPEED: NORMAL" the sound engine
+// only ticks on every N-th game frame, which is 60 steps per real second, so the music keeps its normal speed.
+// Returns whether the sound engine should tick on this game frame. Called once per frame (from the VCount interrupt).
+int Platform_SoundTickThisFrame(void)
+{
+    static double sPhase;
+    static unsigned sFrames, sTicks;
+    static uint64_t sT0;
+    static int sDebug = -1;
+    int result;
+
+    if (!(sFastForward || speedUp) || VitaExtras_GetFast(FAST_EXTRA_FF_MUSIC) != 0)
+    {
+        sPhase = 1.0; // the first frame after fast forward starts ticks immediately
+        result = 1;
+        goto done;
+    }
+    {
+        const double speed = (timeScale > 1.0) ? timeScale : 2.0;
+
+        sPhase += 1.0 / speed;
+        result = 0;
+        if (sPhase >= 1.0)
+        {
+            sPhase -= 1.0;
+            result = 1;
+        }
+    }
+done:
+    if (sDebug < 0)
+        sDebug = getenv("BE_SNDTICK_DEBUG") != NULL;
+    if (sDebug && (sFastForward || speedUp))
+    {
+        const uint64_t now = SDL_GetPerformanceCounter();
+
+        if (sT0 == 0)
+            sT0 = now;
+        sFrames++;
+        sTicks += (unsigned)result;
+        if (sFrames == 300)
+        {
+            fprintf(stderr, "sndtick: %u game frames, %u sound ticks in %.2f s (ticks/s %.1f, frames/s %.1f)\n", sFrames, sTicks,
+                    (double)(now - sT0) / SDL_GetPerformanceFrequency(),
+                    sTicks / ((double)(now - sT0) / SDL_GetPerformanceFrequency()),
+                    sFrames / ((double)(now - sT0) / SDL_GetPerformanceFrequency()));
+            sFrames = sTicks = 0;
+            sT0 = now;
+        }
+    }
+    return result;
+}
+
 void Platform_QueueAudio(float *audioBuffer, u32 bufferSizeBytes)
 {
     if (sdlAudioDevice != 0 && audioBuffer != NULL && bufferSizeBytes > 0)

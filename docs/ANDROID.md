@@ -59,3 +59,7 @@ Setting in `performance.txt`: `autosave=3` (minutes between saves; `autosave=0` 
 It saves only when it is safe: not in a battle, menu, text box or script, not mid-step, not in the Battle Pyramid,
 Battle Pike, Trainer Hill or a link room. It never replaces a different existing save (only a manual save can),
 and it keeps the previous file as `pokeemerald.sav.bak` next to the save.
+
+## Music during fast forward
+
+Options > General > "FF MUSIC SPEED": NORMAL (default) keeps the music at its usual speed while fast forward is on, FAST lets it speed up with the game (the old behaviour). It works by running the game's sound engine at 60 steps per real second instead of once per game frame. Jingles (item fanfares and similar) therefore take their normal length even while fast forwarding; choose FAST if you would rather skip through them.

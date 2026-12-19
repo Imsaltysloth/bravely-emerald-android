@@ -68,6 +68,7 @@ static inline int32_t LookupFastId(const char *key)
         if (strcmp(key, "follower") == 0) return FAST_EXTRA_FOLLOWER;
         if (strcmp(key, "field_hms") == 0) return FAST_EXTRA_FIELD_HMS;
         if (strcmp(key, "fast_eggs") == 0) return FAST_EXTRA_FAST_EGGS;
+        if (strcmp(key, "ff_music") == 0) return FAST_EXTRA_FF_MUSIC;
         break;
     case 'i':
         if (strcmp(key, "infinite_tms") == 0) return FAST_EXTRA_INFINITE_TMS;
@@ -178,6 +179,7 @@ int32_t VitaExtras_GetFast(FastExtraId id)
 
 const char *const gVitaExtrasOffOn[2] = { "OFF", "ON" };
 static const char *const sSpeedValues[] = { "2X", "3X", "4X", "5X", NULL };
+static const char *const sFFMusicValues[] = { "NORMAL", "FAST", NULL };
 static const char *const sFFButtonValues[] = { "HOLD", "TOGGLE", NULL };
 static const char *const sFilterValues[] = { "NEAREST", "BILINEAR", "SHARP", NULL };
 // Order = UI_THEME_* (src/platform/ui/ui_internal.h); RED is the default
@@ -342,6 +344,7 @@ const VitaExtra gVitaExtras[] = {
     // ---- [GENERAL] ----
     { VITA_TAB_GENERAL, "PACING",     "FAST FWD SPEED",    "speed",            4, 1, sSpeedValues,       NULL, NULL, NULL },
     { VITA_TAB_GENERAL, "PACING",     "FF BUTTON MODE",    "ff_button",        2, 0, sFFButtonValues,    NULL, NULL, NULL },
+    { VITA_TAB_GENERAL, "PACING",     "FF MUSIC SPEED",    "ff_music",         2, 0, sFFMusicValues,     NULL, NULL, NULL },
 #ifdef PLATFORM_DECK
     { VITA_TAB_GENERAL, "SOUND",      "AMBIENT VOLUME",    "ambient_level",    4, 2, sAmbientValues,     NULL, NULL, NULL },
     { VITA_TAB_GENERAL, "SOUND",      "AMBIENT FREQUENCY", "ambient_density",  3, 0, sAmbientDensityValues, NULL, NULL, NULL },

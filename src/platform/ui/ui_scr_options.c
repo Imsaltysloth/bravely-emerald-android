@@ -55,6 +55,7 @@ static const char *const sCoreHelp[6] = {
 static const struct { const char *key, *help; } sExtraHelp[] = {
     { "speed", "Game speed while fast forward is active." },
     { "ff_button", "Hold the button, or press it once to toggle." },
+    { "ff_music", "NORMAL keeps the music at its usual speed while fast forward is on; FAST lets it speed up with the game. Jingles wait for their real length either way." },
     { "filter", "How the 2D screens are scaled to the Vita display." },
     { "ui_theme", "Colour and style of the menus." },
     { "fullscreen", "Window or full screen. F11 and ALT+ENTER switch at any time." },
