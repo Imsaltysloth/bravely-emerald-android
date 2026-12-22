@@ -23,6 +23,34 @@ static VitaInputState sCurrentState;
 static uint32_t sPreviousButtons = 0U;
 static SDL_GameController *sPad;
 
+// Buttons the controller mapping does not cover (the back buttons of many handhelds arrive as raw buttons that
+// SDL's mapping ignores). They become BACK 1..4 in the order they appear, after any real SDL paddle buttons.
+#define MAX_RAW_EXTRA 8
+static int sRawExtra[MAX_RAW_EXTRA];
+static int sRawExtraCount;
+
+static void FindUnmappedRawButtons(SDL_GameController *pad)
+{
+    SDL_Joystick *joy = SDL_GameControllerGetJoystick(pad);
+    const int total = joy ? SDL_JoystickNumButtons(joy) : 0;
+    bool bound[256] = { false };
+
+    sRawExtraCount = 0;
+    for (int b = 0; b < SDL_CONTROLLER_BUTTON_MAX; b++)
+    {
+        const SDL_GameControllerButtonBind bind = SDL_GameControllerGetBindForButton(pad, (SDL_GameControllerButton)b);
+        if (bind.bindType == SDL_CONTROLLER_BINDTYPE_BUTTON && bind.value.button >= 0 && bind.value.button < 256)
+            bound[bind.value.button] = true;
+    }
+    for (int b = 0; b < total && b < 256 && sRawExtraCount < MAX_RAW_EXTRA; b++)
+        if (!bound[b])
+            sRawExtra[sRawExtraCount++] = b;
+    VITA_LOG("[INPUT] pad '%s': %d raw buttons, %d not covered by the mapping:", SDL_GameControllerName(pad), total, sRawExtraCount);
+    for (int i = 0; i < sRawExtraCount; i++)
+        VITA_LOG(" %d", sRawExtra[i]);
+    VITA_LOG("\n");
+}
+
 bool VitaInput_Init(void)
 {
     SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER);
@@ -31,6 +59,8 @@ bool VitaInput_Init(void)
         if (SDL_IsGameController(i))
         {
             sPad = SDL_GameControllerOpen(i);
+            if (sPad != NULL)
+                FindUnmappedRawButtons(sPad);
             break;
         }
     }
@@ -62,6 +92,33 @@ static uint32_t DecodePad(SDL_GameController *pad, uint8_t *lx, uint8_t *ly, uin
     if (HELD(SDL_CONTROLLER_BUTTON_START))         b |= VITA_BTN_START;
     if (HELD(SDL_CONTROLLER_BUTTON_LEFTSHOULDER))  b |= VITA_BTN_L;
     if (HELD(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)) b |= VITA_BTN_R;
+    if (HELD(SDL_CONTROLLER_BUTTON_LEFTSTICK))     b |= VITA_BTN_L3;
+    if (HELD(SDL_CONTROLLER_BUTTON_RIGHTSTICK))    b |= VITA_BTN_R3;
+    if (HELD(SDL_CONTROLLER_BUTTON_PADDLE1))       b |= VITA_BTN_PADDLE1;
+    if (HELD(SDL_CONTROLLER_BUTTON_PADDLE2))       b |= VITA_BTN_PADDLE2;
+    if (HELD(SDL_CONTROLLER_BUTTON_PADDLE3))       b |= VITA_BTN_PADDLE3;
+    if (HELD(SDL_CONTROLLER_BUTTON_PADDLE4))       b |= VITA_BTN_PADDLE4;
+    if (SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERLEFT) > 12000)  b |= VITA_BTN_L2;
+    if (SDL_GameControllerGetAxis(pad, SDL_CONTROLLER_AXIS_TRIGGERRIGHT) > 12000) b |= VITA_BTN_R2;
+    {
+        // Unmapped raw buttons fill the BACK slots that SDL paddles did not
+        SDL_Joystick *joy = SDL_GameControllerGetJoystick(pad);
+        static const uint32_t slots[4] = { VITA_BTN_PADDLE1, VITA_BTN_PADDLE2, VITA_BTN_PADDLE3, VITA_BTN_PADDLE4 };
+        static uint32_t sLastRaw;
+        uint32_t rawNow = 0;
+
+        for (int i = 0; joy != NULL && i < sRawExtraCount && i < 4; i++)
+            if (SDL_JoystickGetButton(joy, sRawExtra[i]))
+            {
+                b |= slots[i];
+                rawNow |= 1u << i;
+            }
+        if (rawNow != sLastRaw)
+        {
+            VITA_LOG("[INPUT] unmapped raw buttons held: mask %x\n", rawNow);
+            sLastRaw = rawNow;
+        }
+    }
     if (HELD(SDL_CONTROLLER_BUTTON_DPAD_UP)    || *ly < STICK_DEADZONE_LOW)  b |= VITA_BTN_UP;
     if (HELD(SDL_CONTROLLER_BUTTON_DPAD_DOWN)  || *ly > STICK_DEADZONE_HIGH) b |= VITA_BTN_DOWN;
     if (HELD(SDL_CONTROLLER_BUTTON_DPAD_LEFT)  || *lx < STICK_DEADZONE_LOW)  b |= VITA_BTN_LEFT;

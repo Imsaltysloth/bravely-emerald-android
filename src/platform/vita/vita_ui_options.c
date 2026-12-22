@@ -44,10 +44,11 @@ static const char *const sActionLabels[VITA_ACTION_COUNT] = {
     "A BUTTON", "B BUTTON", "L SHOULDER", "R SHOULDER",
     "START", "SELECT", "FAST FORWARD", "QUICK OPTIONS"
 };
-static const char *const sPhysBtnNames[16] = {
+static const char *const sPhysBtnNames[24] = {
     "UP", "DOWN", "LEFT", "RIGHT",
     "CROSS", "CIRCLE", "SQUARE", "TRIANGLE",
-    "L", "R", "START", "SELECT", "RS UP", "RS DOWN", "RS LEFT", "RS RIGHT"
+    "L", "R", "START", "SELECT", "RS UP", "RS DOWN", "RS LEFT", "RS RIGHT",
+    "L2", "R2", "L3", "R3", "BACK 1", "BACK 2", "BACK 3", "BACK 4"
 };
 
 static int32_t BuildTabRows(const uint8_t tab, OptRow *out, const int32_t maxRows)
@@ -194,8 +195,10 @@ bool VitaUiOptions_Update(const VitaUiInput *in)
         if (sRemapWaitingAction >= 0)
         {
             // Capture physical non-DPAD button bit (4..11)
-            for (int32_t bit = 4; bit < 12; bit++)
+            for (int32_t bit = 4; bit < 24; bit++)
             {
+                if (bit >= 12 && bit < 16)
+                    continue; // right stick: not captured here
                 if ((in->newButtons & (1U << bit)) != 0U)
                 {
                     Platform_SetSetting((enum PlatformSetting)(PLATFORM_SETTING_BUTTON_FIRST + sRemapWaitingAction), (u8)bit);
@@ -459,7 +462,7 @@ void VitaUiOptions_Render(uint16_t *dst, const size_t pitch, const uint8_t blink
                 (sRemapWaitingAction == a) ? kPlateGold : (aSel ? kPlateSage : kPlateSageDark),
                 aSel ? VITA_PLATE_FOCUS : VITA_PLATE_NORMAL, blinkPhase, 0);
             VitaUiArt_DrawStrAscii(dst, pitch, clip, VITA_FONT_SMALL_NARROW, sActionLabels[a], bx + 5, by + 2, UI_INK_LIGHT, VITA_UI_NO_SHADOW);
-            VitaUiArt_DrawStrAsciiRight(dst, pitch, clip, VITA_FONT_SMALL_NARROW, (bit < 16 ? sPhysBtnNames[bit] : "NONE"), bx + 119, by + 11, UI_INK_MINT, VITA_UI_NO_SHADOW);
+            VitaUiArt_DrawStrAsciiRight(dst, pitch, clip, VITA_FONT_SMALL_NARROW, (bit < 24 ? sPhysBtnNames[bit] : "NONE"), bx + 119, by + 11, UI_INK_MINT, VITA_UI_NO_SHADOW);
         }
 
         const bool defSel = (sRemapCursor == VITA_ACTION_COUNT);

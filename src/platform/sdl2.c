@@ -1045,7 +1045,7 @@ static void ReadConfigFile(void)
         {
             uint32_t action;
             if (sscanf(line, "button%u=%u", &action, &value) == 2
-             && action <= PLATFORM_SETTING_BUTTON_LAST - PLATFORM_SETTING_BUTTON_FIRST && (value < 16 || value == 0xFF))   // + right stick, unbound
+             && action <= PLATFORM_SETTING_BUTTON_LAST - PLATFORM_SETTING_BUTTON_FIRST && (value < 24 || value == 0xFF))   // + right stick, extra pad buttons, unbound
                 sPlatformSettings[PLATFORM_SETTING_BUTTON_FIRST + action] = value;
         }
     }

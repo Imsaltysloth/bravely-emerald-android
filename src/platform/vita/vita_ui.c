@@ -1158,7 +1158,7 @@ uint32_t VitaUI_ActionButton(const int32_t action)
     if (action < 0 || action >= VITA_ACTION_COUNT)
         return 0U;
     const u8 bit = Platform_GetSetting((enum PlatformSetting)(PLATFORM_SETTING_BUTTON_FIRST + action));
-    return bit < 16 ? (1U << bit) : 0U;   // VITA_BTN_UNBOUND: no button
+    return bit < VITA_BTN_REMAP_COUNT ? (1U << bit) : 0U;   // VITA_BTN_UNBOUND: no button
 }
 
 uint16_t VitaUI_MapButtons(const uint32_t buttons)

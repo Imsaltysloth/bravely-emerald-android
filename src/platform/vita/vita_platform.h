@@ -44,7 +44,17 @@ enum
     VITA_BTN_RS_DOWN  = 1 << 13,
     VITA_BTN_RS_LEFT  = 1 << 14,
     VITA_BTN_RS_RIGHT = 1 << 15,
+    // Extra buttons of handhelds with a full gamepad (Odin, Retroid, ...): the port remaps them to actions
+    VITA_BTN_L2       = 1 << 16,
+    VITA_BTN_R2       = 1 << 17,
+    VITA_BTN_L3       = 1 << 18,   // left stick click
+    VITA_BTN_R3       = 1 << 19,   // right stick click
+    VITA_BTN_PADDLE1  = 1 << 20,   // back buttons (right upper, left upper, right lower, left lower, as SDL numbers them)
+    VITA_BTN_PADDLE2  = 1 << 21,
+    VITA_BTN_PADDLE3  = 1 << 22,
+    VITA_BTN_PADDLE4  = 1 << 23,
 };
+#define VITA_BTN_REMAP_COUNT 24
 #define VITA_BTN_UNBOUND 0xFF   // remap setting of an action with no button
 
 // VITA_BTN_* bits for the buttons held right now; the left stick counts as the d-pad. The port

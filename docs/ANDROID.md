@@ -63,3 +63,10 @@ and it keeps the previous file as `pokeemerald.sav.bak` next to the save.
 ## Music during fast forward
 
 Options > General > "FF MUSIC SPEED": NORMAL (default) keeps the music at its usual speed while fast forward is on, FAST lets it speed up with the game (the old behaviour). It works by running the game's sound engine at 60 steps per real second instead of once per game frame. Jingles (item fanfares and similar) therefore take their normal length even while fast forwarding; choose FAST if you would rather skip through them.
+
+## Extra buttons (triggers, stick clicks, back buttons)
+
+Options > Button remapping now offers L2, R2, L3, R3 and BACK 1-4 as well as the face and shoulder buttons.
+BACK 1-4 are SDL's paddle buttons, and any raw gamepad buttons that SDL's mapping ignores (many handhelds report
+their back buttons that way) fill the BACK slots in order. debug.log lists them at start-up ("[INPUT] pad ...") and logs
+a line when one is pressed, which is how to tell which BACK number a physical button got.
