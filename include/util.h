@@ -8,6 +8,7 @@ extern const u32 gBitTable[];
 
 u8 CreateInvisibleSpriteWithCallback(void (*callback)(struct Sprite *));
 void StoreWordInTwoHalfwords(u16 *h, u32 w);
+void LoadPtrFromTwoHalfwords(u16 *h, void **p);
 void LoadWordFromTwoHalfwords(u16 *h, u32 *w);
 int CountTrailingZeroBits(u32 value);
 u16 CalcCRC16(const u8 *data, s32 length);

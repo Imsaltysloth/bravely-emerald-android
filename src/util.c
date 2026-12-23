@@ -135,6 +135,15 @@ void LoadWordFromTwoHalfwords(u16 *h, u32 *w)
     *w = h[0] | (s16)h[1] << 16;
 }
 
+// 64-bit port: pointers are 8 bytes, LoadWordFromTwoHalfwords only fills 4 of them (the rest stayed stack garbage and
+// crashed Cut, Surf, Fly and others when the saved callback was called).
+void LoadPtrFromTwoHalfwords(u16 *h, void **p)
+{
+    u32 w;
+    LoadWordFromTwoHalfwords(h, &w);
+    *p = (void *)(uintptr_t)w;
+}
+
 void SetBgAffineStruct(struct BgAffineSrcData *src, u32 texX, u32 texY, s16 scrX, s16 scrY, s16 sx, s16 sy, u16 alpha)
 {
     src->texX = texX;
