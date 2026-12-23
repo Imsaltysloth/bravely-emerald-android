@@ -9,6 +9,8 @@
 #include "event_data.h"
 #include "metatile_behavior.h"
 #include "field_player_avatar.h"
+#include "field_effect.h"
+#include "constants/field_effects.h"
 #include "fieldmap.h"
 #include "random.h"
 #include "starter_choose.h"
@@ -1943,6 +1945,7 @@ u16 CountBattledRematchTeams(u16 trainerId)
 
 #ifdef PLATFORM_DECK
 extern char *getenv(const char *name);
+#include <stdio.h>
 // Debug aid (DECK_START_BATTLE=1 together with DECK_START_LITTLEROOT=1): about 3 s after the field becomes controllable, force one
 // wild Poochyena (level 3) battle so the 3D battle can be screenshotted without playing. Called from CB2_Overworld every frame.
 void Deck_DebugBattleTick(void)
@@ -1952,6 +1955,40 @@ void Deck_DebugBattleTick(void)
 
     if (sMode < 0)
         sMode = (getenv("DECK_START_BATTLE") != NULL && getenv("DECK_START_LITTLEROOT") != NULL) ? 1 : 0;
+    if (sMode == 1 && getenv("DECK_START_CUT") != NULL)
+        sMode = 3;
+    if (sMode == 3)
+    {
+        // Debug aid (DECK_START_CUT=1): run the Cut grass field effect once, as the party menu does after picking CUT.
+        extern bool8 SetUpFieldMove_Cut(void);
+        if (gPaletteFade.active || ArePlayerFieldControlsLocked())
+        {
+            sFrames = 0;
+            return;
+        }
+        if (++sFrames < 120)
+            return;
+        sMode = 4;
+        if (CalculatePlayerPartyCount() == 0)
+        {
+            CreateMon(&gPlayerParty[0], SPECIES_TREECKO, 5, 32, FALSE, 0, OT_ID_PLAYER_ID, 0);
+            CalculatePlayerPartyCount();
+        }
+        LockPlayerFieldControls();
+        {
+            // Change the tiles around the player the way cutting grass or a tree does, so the 3D map has to rebuild
+            s16 px, py;
+            PlayerGetDestCoords(&px, &py);
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dy = -2; dy <= 2; dy++)
+                    MapGridSetMetatileIdAt(px + dx, py + dy, 0x1);
+            DrawWholeMapView();
+        }
+        fprintf(stderr, "[CUTTEST] effect started\n");
+        FieldEffectStart(FLDEFF_USE_CUT_ON_GRASS);
+        gFieldEffectArguments[0] = 0;
+        return;
+    }
     if (sMode != 1)
         return;
     if (gPaletteFade.active || ArePlayerFieldControlsLocked())
